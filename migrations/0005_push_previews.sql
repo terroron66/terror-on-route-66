@@ -1,0 +1,6 @@
+CREATE TABLE IF NOT EXISTS push_previews (
+ endpoint TEXT PRIMARY KEY REFERENCES push_devices(endpoint) ON DELETE CASCADE,
+ member_id TEXT NOT NULL REFERENCES members(id) ON DELETE CASCADE,
+ p256dh TEXT NOT NULL,
+ auth TEXT NOT NULL
+);

@@ -1,0 +1,103 @@
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import {generateKeyPairSync,createECDH,randomBytes,hkdfSync,createDecipheriv} from 'node:crypto';
+import {getLive,postLive} from '../worker/live.ts';
+import {scopedMember} from '../worker/venues.ts';
+import {alertSettings,validPushEndpoint,operationPreview} from '../worker/alerts.ts';
+const sql=new DatabaseSync(':memory:');
+sql.exec('PRAGMA foreign_keys=ON;');
+for(const file of ['0001_initial','0002_sessions','0003_invite_links','0004_operations','0005_push_previews'])sql.exec(readFileSync(new URL('../migrations/'+file+'.sql',import.meta.url),'utf8'));
+function prepared(query,args=[]){return {bind(...v){return prepared(query,v)},async run(){return {meta:{changes:sql.prepare(query).run(...args).changes}}},async first(){return sql.prepare(query).get(...args)||null},async all(){return {results:sql.prepare(query).all(...args)}}}}
+const db={prepare:prepared,async batch(stmts){return Promise.all(stmts.map(x=>x.run()))}};
+const owner={id:'owner',email:'owner@demo.test',name:'Owner',role:'owner',crew_id:null},actor={id:'actor',email:'actor@demo.test',name:'Actor',role:'actor',crew_id:'demo-0'},other={id:'other',email:'other@demo.test',name:'Other',role:'actor',crew_id:'demo-1'};
+for(const m of [owner,actor,other])sql.prepare('INSERT INTO members(id,email,name,role,crew_id) VALUES(?,?,?,?,?)').run(m.id,m.email,m.name,m.role,m.crew_id);
+const env={DB:db,TWILIO_ACCOUNT_SID:'AC'+'a'.repeat(32),TWILIO_AUTH_TOKEN:'fake-secret',TWILIO_VERIFY_SERVICE_SID:'VA'+'b'.repeat(32),TWILIO_MESSAGING_SERVICE_SID:'MG'+'c'.repeat(32),VAPID_PRIVATE_JWK:JSON.stringify(generateKeyPairSync('ec',{namedCurve:'prime256v1'}).privateKey.export({format:'jwk'})),VAPID_SUBJECT:'mailto:demo@example.test'};
+const origin='https://hauntdesklive.com',req=(path,cmd)=>new Request(origin+path,{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(cmd)});
+const act=(cmd,m=owner,id='terror')=>postLive(req('/api/live',cmd),db,m,env,id);
+await getLive(db,owner);
+assert.equal((await act({type:'venueCreate',name:'Second',sections:['Zone A','Zone B']},actor)).status,400);
+const create=await act({type:'venueCreate',name:'Second',sections:['Zone A','Zone B']});assert.equal(create.status,200);
+const newVenue=(await create.json()).venues.find(v=>v.name==='Second').id;
+assert.equal(await scopedMember(db,actor,newVenue),null);
+const local=(await (await getLive(db,owner,newVenue)).json()).state;assert.deepEqual(local.crew,[]);assert.deepEqual(local.sectionNames,['Zone A','Zone B']);
+await act({type:'crew',name:'Local Actor',skills:['Zone A'],available:[]},owner,newVenue);
+const record=(await (await getLive(db,owner,newVenue)).json()).state.crew[0];
+assert.equal((await act({type:'venueGrant',memberId:actor.id,crewId:record.id},owner,newVenue)).status,200);
+const scoped=await scopedMember(db,actor,newVenue);assert.equal(scoped.crew_id,record.id);assert.equal(await scopedMember(db,other,newVenue),null);
+assert.equal((await (await getLive(db,actor)).json()).state.crew[0].id,'demo-0');
+assert.equal((await (await getLive(db,scoped,newVenue)).json()).state.crew[0].id,record.id);
+assert.equal((await act({type:'newNight',title:'Another event',date:'2026-12-19',start:'18:00',needs:{'Zone A':2},window:{callTime:'17:00',earlyMinutes:10}},owner,newVenue)).status,200);
+assert.equal((await (await getLive(db,owner,newVenue)).json()).state.nights[0].slots[0].section,'Zone A');
+assert.equal((await (await getLive(db,owner)).json()).state.nights.length,2);
+assert(!validPushEndpoint('https://localhost/secret'));assert(!validPushEndpoint('https://fcm.googleapis.com.evil.test/push'));assert(validPushEndpoint('https://fcm.googleapis.com/fcm/send/fake'));
+const fetched=[];const orig=globalThis.fetch;globalThis.fetch=async(url,opts)=>{fetched.push({url:String(url),opts});if(String(url).includes('VerificationCheck'))return Response.json({status:'approved'});return Response.json({sid:'mock'}, {status:201})};
+try{
+ const alert=(cmd,m=actor)=>alertSettings(req('/api/alerts',cmd),env,m);
+ assert.equal((await alert({action:'smsStart',phone:'+13145550123',consent:false})).status,400);
+ assert.equal((await alert({action:'smsStart',phone:'+13145550123',consent:true})).status,200);
+ assert.equal((await alert({action:'smsVerify',phone:'+13145550123',consent:true,code:'123456'})).status,200);
+ assert.equal((await alert({action:'pushAdd',endpoint:'https://localhost/secret'})).status,400);
+ assert.equal((await alert({action:'pushAdd',endpoint:'https://fcm.googleapis.com/fcm/send/fake'})).status,200);
+ const message=await act({type:'messageSend',audience:'all',subject:'Demo',body:'Private demo contents',channels:['sms','push']},owner,newVenue);
+ assert.equal(message.status,200);assert.equal((await message.json()).delivery.accepted,2);
+ assert.equal(fetched.filter(x=>x.url.includes('/Messages.json')).length,1);assert.equal(fetched.filter(x=>x.url.includes('fcm.googleapis.com')).length,1);
+ assert(!String(fetched.find(x=>x.url.includes('/Messages.json')).opts.body).includes('Private'));
+ assert.match(fetched.find(x=>x.url.includes('fcm.googleapis.com')).opts.headers.Authorization,/^vapid t=/);
+ // Existing registrations are generic by default; content is never added without both opt-ins.
+ const endpoint='https://fcm.googleapis.com/fcm/send/fake';
+ const device=createECDH('prime256v1');device.generateKeys();
+ const auth=randomBytes(16),keys={p256dh:device.getPublicKey().toString('base64url'),auth:auth.toString('base64url')};
+ const decrypt=(body,dev=device,secret=auth)=>{
+  const raw=Buffer.from(body),salt=raw.subarray(0,16),size=raw.readUInt32BE(16),keylen=raw[20],pub=raw.subarray(21,21+keylen),record=raw.subarray(21+keylen);
+  assert.equal(size,4096);assert.equal(keylen,65);
+  const shared=dev.computeSecret(pub),info=Buffer.concat([Buffer.from('WebPush: info\0'),dev.getPublicKey(),pub]);
+  const ikm=hkdfSync('sha256',shared,secret,info,32);
+  const key=hkdfSync('sha256',ikm,salt,Buffer.from('Content-Encoding: aes128gcm\0'),16);
+  const nonce=hkdfSync('sha256',ikm,salt,Buffer.from('Content-Encoding: nonce\0'),12);
+  const dec=createDecipheriv('aes-128-gcm',Buffer.from(key),Buffer.from(nonce));dec.setAuthTag(record.subarray(-16));
+  const plain=Buffer.concat([dec.update(record.subarray(0,-16)),dec.final()]);assert.equal(plain.at(-1),2);return JSON.parse(plain.subarray(0,-1).toString());
+ };
+ assert.equal(fetched.find(x=>x.url===endpoint).opts.body,undefined);
+ assert.equal((await (await alert({action:'pushStatus',endpoint})).json()).preview,false);
+ assert.equal((await alert({action:'pushPreview',endpoint,enabled:true,keys},other)).status,400);
+ assert.equal((await alert({action:'pushPreview',endpoint,enabled:true,keys:{...keys,auth:'bad'}})).status,400);
+ assert.equal((await alert({action:'pushPreview',endpoint,enabled:true,keys})).status,200);
+ assert.equal((await (await alert({action:'pushStatus',endpoint})).json()).preview,true);
+ assert.equal((await alert({action:'pushAdd',endpoint})).status,200);
+ assert.equal((await (await alert({action:'pushStatus',endpoint})).json()).preview,true);
+ let n=fetched.length;
+ const rich=await act({type:'messageSend',audience:'all',subject:'Costume pickup',body:'Please pick up your costume at the desk.',channels:['push'],pushPreview:true},owner,newVenue);
+ assert.equal((await rich.json()).delivery.accepted,1);
+ const payload=fetched.slice(n).find(x=>x.url===endpoint).opts;
+ assert.equal(payload.headers['Content-Encoding'],'aes128gcm');assert(!Buffer.from(payload.body).includes('costume at the desk'));
+ assert.deepEqual(decrypt(payload.body),{title:'Owner · Costume pickup',body:'Please pick up your costume at the desk.'});
+ n=fetched.length;
+ await act({type:'messageSend',audience:'all',subject:'Confidential',body:'Keep this inside.',channels:['push'],pushPreview:false},owner,newVenue);
+ assert.equal(fetched.slice(n).find(x=>x.url===endpoint).opts.body,undefined);
+ assert.equal((await alert({action:'pushPreview',endpoint,enabled:false})).status,200);
+ n=fetched.length;
+ await act({type:'messageSend',audience:'all',subject:'Hidden',body:'Preview off',channels:['push'],pushPreview:true},owner,newVenue);
+ assert.equal(fetched.slice(n).find(x=>x.url===endpoint).opts.body,undefined);
+ // Opted-in owner gets actual operational summaries, but sensitive categories never have a payload.
+ const ownerEndpoint='https://web.push.apple.com/test-owner';
+ assert.equal((await alert({action:'pushAdd',endpoint:ownerEndpoint},owner)).status,200);
+ assert.equal((await alert({action:'pushPreview',endpoint:ownerEndpoint,enabled:true,keys},owner)).status,200);
+ const night=(await (await getLive(db,owner,newVenue)).json()).state.nights[0].id;
+ for(const category of ['maintenance','private','customer','staff']){
+  n=fetched.length;const r=await act({type:'issue',night,section:'Zone A',description:'Demo '+category+' issue',category},scoped,newVenue);
+  assert.equal(r.status,200);assert.equal((await r.json()).delivery.accepted,1);
+  const opts=fetched.slice(n).find(x=>x.url===ownerEndpoint).opts;
+  if(category==='maintenance')assert.deepEqual(decrypt(opts.body),{title:'Maintenance · Zone A',body:'Demo maintenance issue'});
+  else assert.equal(opts.body,undefined);
+ }
+ // Reassigned endpoint cannot carry a previous user's opt-in.
+ assert.equal((await alert({action:'pushAdd',endpoint:ownerEndpoint},other)).status,200);
+ assert.equal((await (await alert({action:'pushStatus',endpoint:ownerEndpoint},other)).json()).preview,false);
+ assert.equal((await alert({action:'smsRemove'})).status,200);
+ assert.equal((await act({type:'venueRemove',memberId:actor.id},owner,newVenue)).status,200);
+ assert.equal(await scopedMember(db,actor,newVenue),null);
+ const secondMsg=await act({type:'messageSend',audience:'all',subject:'Demo 2',body:'Test 2',channels:['sms','push']},owner,newVenue);
+ assert.equal((await secondMsg.json()).delivery.accepted,0);
+}finally{globalThis.fetch=orig;sql.close()}
+console.log('PASS: separate venue data, scoped roles, independent sections, invite compatibility, explicit grant/revoke, verified SMS consent, encrypted push preview round-trip, consent, private-report suppression, endpoint reassignment and mocked provider dispatch');
