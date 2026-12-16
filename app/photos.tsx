@@ -3,8 +3,8 @@ import {Camera,ImagePlus,Image as ImageIcon,Trash2,X,UserRound} from 'lucide-rea
 import {PHOTO_MAX_BYTES,photoLimit,type PhotoInfo,type PhotoKind,type PhotoTarget} from '../lib/photos';
 const venue=()=>new URLSearchParams(location.search).get('venue')||'terror';
 const url=(p:Record<string,string>)=>'/api/photos?'+new URLSearchParams({venue:venue(),...p}).toString();
-const imageUrl=(id:string)=>url({id});
-const labels:Record<PhotoKind,string>={costume:'Costume Photos',condition:'Condition Photos',headshot:'Profile Picture',reference:'Character & Makeup References'};
+const imageUrl=(id:string,target:PhotoTarget)=>url({id,target});
+const labels:Record<PhotoKind,string>={costume:'Costume Photos',condition:'Condition Photos',headshot:'Profile Picture',reference:'Character & Makeup References',report:'Problem Photos',repair:'Repair Photos',incident:'Incident Photos'};
 async function response(r:Response){if(!r.ok){let msg='Photo storage is unavailable. Ask the owner to finish setup.';try{msg=(await r.json() as {error?:string}).error||msg}catch{}throw Error(msg)}return r.json()}
 export function usePhotoLibrary(target:PhotoTarget,entity='',scope=''){
  const [photos,setPhotos]=useState<PhotoInfo[]>([]),[error,setError]=useState(''),[loading,setLoading]=useState(true);
@@ -58,19 +58,33 @@ export function PhotoGallery({target,entity,kind,library,editable}:{target:Photo
  async function remove(id:string){
   if(busy||!confirm('Remove this photo?'))return;
   setBusy(true);setStatus('');
-  try{await response(await fetch(url({id}),{method:'DELETE'}));setOpened(null);setStatus('Photo removed.')}
+  try{await response(await fetch(url({id,target}),{method:'DELETE'}));setOpened(null);setStatus('Photo removed.')}
   catch(e){setStatus(e instanceof Error?e.message:'Could not remove photo')}
   finally{await library.refresh();setBusy(false)}
  }
  return <div className={'photo-gallery '+(head?'headshot-gallery':'')}>
   <div className="row"><h3>{labels[kind]}</h3>{!head&&editable&&<small>{photos.length}/{limit}</small>}</div>
   {library.loading?<p className="hint">Loading photos…</p>:library.error?<div className="photo-empty"><p>{library.error}</p><button className="quiet" onClick={()=>void library.refresh()}>Retry</button></div>:photos.length?<div className={'photo-grid '+(head?'single-photo':'')}>{photos.map((p,i)=><div key={p.id} className="photo-tile">
-   <button className="photo-image-button" aria-label={'View '+labels[kind]+' '+(i+1)} onClick={()=>setOpened(p.id)}><img src={imageUrl(p.id)} alt={labels[kind]+' '+(i+1)} loading="lazy" decoding="async"/></button>
+   <button className="photo-image-button" aria-label={'View '+labels[kind]+' '+(i+1)} onClick={()=>setOpened(p.id)}><img src={imageUrl(p.id,target)} alt={labels[kind]+' '+(i+1)} loading="lazy" decoding="async"/></button>
    {kind==='condition'&&<small>{new Date(p.created_at).toLocaleDateString()}</small>}
    {editable&&<button className="photo-remove" disabled={busy} onClick={()=>void remove(p.id)} aria-label={'Remove '+labels[kind]+' '+(i+1)}><Trash2 size={15}/><span>Remove</span></button>}
   </div>)}</div>:<div className="photo-empty">{head?<UserRound size={24}/>:<ImageIcon size={22}/>}<p>{head?'No Profile Picture Yet':'No Photos Yet'}</p></div>}
   {editable&&!library.error&&<><input ref={camera} className="photo-input" type="file" accept="image/*" capture={head?'user':'environment'} onChange={e=>{const files=e.currentTarget.files;if(files)void upload(files);e.currentTarget.value=''}}/><input ref={picker} className="photo-input" type="file" accept="image/*" multiple={!head} onChange={e=>{const files=e.currentTarget.files;if(files)void upload(files);e.currentTarget.value=''}}/><div className="photo-actions"><button type="button" disabled={!canAdd} className="primary" onClick={()=>camera.current?.click()}><Camera size={18}/>{busy?'Saving…':'Take Photo'}</button><button type="button" disabled={!canAdd} onClick={()=>picker.current?.click()}><ImagePlus size={18}/>{head&&photos.length?'Replace Picture':'Choose '+(head?'Photo':'Photos')}</button></div></>}
   {status&&<p role="status" className="photo-status">{status}</p>}
-  {opened&&photos.some(p=>p.id===opened)&&<div className="overlay photo-overlay" onClick={()=>setOpened(null)}><section className="dialog photo-dialog" role="dialog" aria-modal="true" aria-label={labels[kind]} onClick={e=>e.stopPropagation()}><div className="row"><h2>{labels[kind]}</h2><button aria-label="Close photo" onClick={()=>setOpened(null)}><X size={20}/></button></div><img src={imageUrl(opened)} alt={labels[kind]}/></section></div>}
+  {opened&&photos.some(p=>p.id===opened)&&<div className="overlay photo-overlay" onClick={()=>setOpened(null)}><section className="dialog photo-dialog" role="dialog" aria-modal="true" aria-label={labels[kind]} onClick={e=>e.stopPropagation()}><div className="row"><h2>{labels[kind]}</h2><button aria-label="Close photo" onClick={()=>setOpened(null)}><X size={20}/></button></div><img src={imageUrl(opened,target)} alt={labels[kind]}/></section></div>}
  </div>
+}
+
+export function DraftPhotos({files,setFiles}:{files:File[];setFiles:(f:File[])=>void}){
+ return <div className="photo-gallery"><h3>Attach Photos (Optional)</h3><label className="file-choice">Take or Choose Photos<input type="file" accept="image/*" multiple onChange={e=>{setFiles([...files,...Array.from(e.target.files??[])].slice(0,4));e.target.value=''}}/></label>{files.map((f,i)=><div className="row" key={i}><small>{f.name}</small><button type="button" onClick={()=>setFiles(files.filter((_,k)=>k!==i))}>Remove</button></div>)}<small>Up to four demo photos. Do not upload identifying guest images, minors or medical records.</small></div>
+}
+export async function uploadDraftPhotos(files:File[],target:'issue'|'incident',entity:string){
+ let failed=0;for(let i=0;i<files.length;i++){try{const blob=await compressedPhoto(files[i]);await response(await fetch(url({target,entity,kind:target==='issue'?'report':'incident',slot:String(i)}),{method:'POST',headers:{'Content-Type':'image/jpeg'},body:blob}))}catch{failed++}}return failed;
+}
+function LoadedReportPhotos({target,entity,kind,editable}:{target:'issue'|'incident';entity:string;kind:'report'|'repair'|'incident';editable:boolean}){
+ const library=usePhotoLibrary(target,entity);return <PhotoGallery target={target} entity={entity} kind={kind} editable={editable} library={library}/>;
+}
+
+export function ReportPhotos(props:{target:'issue'|'incident';entity:string;kind:'report'|'repair'|'incident';editable:boolean}){
+ const [open,setOpen]=useState(false);return <details className="condition-photos" onToggle={e=>setOpen(e.currentTarget.open)}><summary>{props.editable?'View / Add ':'View '}{labels[props.kind]}</summary>{open&&<LoadedReportPhotos {...props}/>}</details>
 }

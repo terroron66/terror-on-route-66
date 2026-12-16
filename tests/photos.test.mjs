@@ -5,7 +5,7 @@ import {seed} from '../lib/haunt-model.ts';
 import {photos} from '../worker/photos.ts';
 import {validJpeg,PHOTO_MAX_BYTES} from '../lib/photos.ts';
 const sql=new DatabaseSync(':memory:');sql.exec('PRAGMA foreign_keys=ON;');
-for(const f of ['0001_initial','0002_sessions','0003_invite_links','0004_operations','0005_push_previews','0006_photos'])sql.exec(readFileSync(new URL('../migrations/'+f+'.sql',import.meta.url),'utf8'));
+for(const f of ['0001_initial','0002_sessions','0003_invite_links','0004_operations','0005_push_previews','0006_photos','0007_report_photos'])sql.exec(readFileSync(new URL('../migrations/'+f+'.sql',import.meta.url),'utf8'));
 function prepared(query,args=[]){return {bind(...v){return prepared(query,v)},async run(){return {meta:{changes:sql.prepare(query).run(...args).changes}}},async first(){return sql.prepare(query).get(...args)||null},async all(){return {results:sql.prepare(query).all(...args)}}}}
 const db={prepare:prepared};
 const owner={id:'owner',name:'Owner',email:'owner@demo.test',role:'owner',crew_id:null},actor={id:'actor',name:'Actor',email:'actor@demo.test',role:'actor',crew_id:'demo-0'},other={id:'other',name:'Other',email:'other@demo.test',role:'actor',crew_id:'demo-1'},manager={id:'manager',name:'Manager',email:'manager@demo.test',role:'manager',crew_id:null};
@@ -44,4 +44,17 @@ delete state.costumes[0].assigned;sql.prepare('UPDATE workspace SET data=? WHERE
 assert.equal((await run({id},actor)).status,404);
 assert.equal((await run({id},owner,'DELETE')).status,200);
 assert.equal((await run({id},owner)).status,404);
+const reportId=crypto.randomUUID(),incidentId=crypto.randomUUID();
+state.issues.push({id:reportId,night:state.nights[0].id,reporter:actor.id,reporterName:actor.name,category:'maintenance',section:'House',description:'Demo issue',status:'open',created:new Date().toISOString()});
+state.incidents=[{id:incidentId,night:state.nights[0].id,section:'House',type:'Injury / Medical',description:'Demo incident',involved:'',witnesses:'',occurred:new Date().toISOString(),reporter:actor.id,reporterName:actor.name,created:new Date().toISOString(),status:'open',history:[]}];
+sql.prepare('UPDATE workspace SET data=? WHERE id=?').run(JSON.stringify(state),'terror');
+let photo=await run({target:'issue',entity:reportId,kind:'report',slot:'0'},actor,'POST',jpg);assert.equal(photo.status,201);const reportPhoto=(await photo.json()).photo.id;
+assert.equal((await run({id:reportPhoto,target:'issue'},other)).status,404);
+assert.equal((await run({id:reportPhoto,target:'issue'},manager)).status,200);
+assert.equal((await run({target:'issue',entity:reportId,kind:'repair',slot:'0'},actor,'POST',jpg)).status,404);
+assert.equal((await run({target:'issue',entity:reportId,kind:'repair',slot:'0'},manager,'POST',jpg)).status,201);
+photo=await run({target:'incident',entity:incidentId,kind:'incident',slot:'0'},actor,'POST',jpg);assert.equal(photo.status,201);const incidentPhoto=(await photo.json()).photo.id;
+assert.equal((await run({id:incidentPhoto,target:'incident'},manager)).status,404);
+assert.equal((await run({id:incidentPhoto,target:'incident'},other)).status,404);
+assert.deepEqual(new Uint8Array(await (await run({id:incidentPhoto,target:'incident'},owner)).arrayBuffer()),jpg);
 sql.close();console.log('PASS: real JPEG bytes, upload validation, slot limits, authorization, profile replacement, private condition photos, assignment revocation, venue isolation and delete');

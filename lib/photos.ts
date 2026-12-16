@@ -1,19 +1,27 @@
 import type {Member,State} from './haunt-model';
-import {can,canReadProfile} from './staff-suite.ts';
+import {canReadIncident,canManageIncident} from './expansion.ts';
+import {canReadIssue,canResolve,issueCategory,can,canReadProfile} from './staff-suite.ts';
 export const PHOTO_MAX_BYTES=320*1024;
 export const PHOTO_TOTAL_BYTES=100*1024*1024;
 export const PHOTO_TOTAL_COUNT=1000;
-export type PhotoTarget='costume'|'profile';
-export type PhotoKind='costume'|'condition'|'headshot'|'reference';
+export type PhotoTarget='costume'|'profile'|'issue'|'incident';
+export type PhotoKind='costume'|'condition'|'headshot'|'reference'|'report'|'repair'|'incident';
 export type PhotoInfo={id:string;target:PhotoTarget;entity_id:string;kind:PhotoKind;slot:number;created_at:string;size:number};
 export const photoLimit=(kind:PhotoKind)=>kind==='headshot'?1:4;
-export function validKind(target:PhotoTarget,kind:unknown):kind is PhotoKind{return target==='costume'?(kind==='costume'||kind==='condition'):(kind==='headshot'||kind==='reference')}
+export function validKind(target:PhotoTarget,kind:unknown):kind is PhotoKind{return target==='costume'?(kind==='costume'||kind==='condition'):target==='profile'?(kind==='headshot'||kind==='reference'):target==='issue'?(kind==='report'||kind==='repair'):target==='incident'&&kind==='incident'}
 export function canAccessPhoto(s:State,m:Member,target:PhotoTarget,entity:string,kind:PhotoKind,write=false){
  if(!validKind(target,kind))return false;
  if(target==='costume'){
   const item=s.costumes?.find(c=>c.id===entity);if(!item)return false;
   if(can(s,m,'costumes'))return true;
   return !write&&kind==='costume'&&!!m.crew_id&&item.assigned===m.crew_id;
+ }
+ if(target==='issue'){
+  const i=s.issues.find(x=>x.id===entity);if(!i||issueCategory(i)!=='maintenance'||!canReadIssue(s,m,i))return false;
+  return !write||(kind==='repair'?canResolve(s,m,i):i.status==='open'&&(i.reporter===m.id||canResolve(s,m,i)));
+ }
+ if(target==='incident'){
+  const i=s.incidents?.find(x=>x.id===entity);return !!i&&canReadIncident(s,m,i)&&(!write||i.status!=='resolved'&&(i.reporter===m.id||canManageIncident(s,m)));
  }
  if(!s.crew.some(c=>c.id===entity))return false;
  return canReadProfile(s,m,entity);

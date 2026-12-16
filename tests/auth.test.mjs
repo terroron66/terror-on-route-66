@@ -1,0 +1,40 @@
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import {login,logout,currentMember,configured,hashToken} from '../worker/auth.ts';
+const sqlite=new DatabaseSync(':memory:');
+sqlite.exec(readFileSync(new URL('../migrations/0001_initial.sql',import.meta.url),'utf8')+readFileSync(new URL('../migrations/0002_sessions.sql',import.meta.url),'utf8'));
+function prepared(sql,args=[]){return {bind(...v){return prepared(sql,v)},async run(){return {meta:{changes:sqlite.prepare(sql).run(...args).changes}}},async first(){return sqlite.prepare(sql).get(...args)||null}}}
+const db={prepare:prepared,async batch(stmts){return Promise.all(stmts.map(x=>x.run()))}};
+const owner='12345678-1234-1234-1234-123456789abc';
+const env={DB:db,SUPABASE_URL:'https://example.supabase.co',SUPABASE_PUBLISHABLE_KEY:'sb_publishable_test',OWNER_USER_ID:owner};
+const origin='https://hauntdesklive.com';
+const req=(email='owner@example.com',password='test-password',site=origin)=>new Request(origin+'/api/auth/login',{method:'POST',headers:{origin:site,'content-type':'application/json'},body:JSON.stringify({email,password})});
+const requestWithCookie=(cookie,method='GET')=>new Request(origin+'/api/auth/session',{method,headers:{cookie,origin,'content-type':'application/json'}});
+const people={'owner@example.com':{id:owner,email:'owner@example.com'},'unknown@example.com':{id:'unknown',email:'unknown@example.com'},'manager@example.com':{id:'manager',email:'manager@example.com'},'unconfirmed@example.com':{id:'unconfirmed',email:'unconfirmed@example.com'}};
+let user=null,calls=0;
+const realFetch=globalThis.fetch;
+globalThis.fetch=async (url,opts)=>{calls++;if(url.includes('/token?')){const {email,password}=JSON.parse(opts.body);user=people[email];return password==='test-password'&&user?Response.json({access_token:'fake-token'}):Response.json({}, {status:401})}if(url.endsWith('/user'))return Response.json({...user,email_confirmed_at:user.email==='unconfirmed@example.com'?null:'2026-12-14'});throw Error('Unexpected request')};
+try{
+ assert.equal(configured({...env,OWNER_USER_ID:'placeholder'}),false);
+ assert.equal((await login(req(),{...env,OWNER_USER_ID:'placeholder'})).status,503);
+ assert.equal((await login(req(undefined,undefined,'https://other.example'),env)).status,403);
+ assert.equal(calls,0);
+ assert.equal((await login(req('unknown@example.com'),env)).status,403);
+ assert.equal(sqlite.prepare('SELECT COUNT(*) n FROM members').get().n,0);
+ assert.equal((await login(req('unconfirmed@example.com'),env)).status,403);
+ assert.equal((await login(req('owner@example.com','incorrect'),env)).status,401);
+ const own=await login(req(),env);assert.equal(own.status,200);
+ const ownerCookie=own.headers.get('set-cookie');assert(ownerCookie.includes('HttpOnly'));assert(ownerCookie.includes('SameSite=Strict'));assert(ownerCookie.includes('Secure'));
+ const session=ownerCookie.split(';')[0];
+ assert.equal((await currentMember(requestWithCookie(session),env)).role,'owner');
+ const record=sqlite.prepare('SELECT token_hash FROM sessions').get();assert.equal(record.token_hash,await hashToken(session.split('=')[1]));assert.notEqual(record.token_hash,session.split('=')[1]);
+ assert.equal(await currentMember(requestWithCookie('__Host-hauntdesk='+'a'.repeat(64)),env),null);
+ sqlite.prepare("INSERT INTO invitations VALUES ('manager@example.com','Manager','manager',NULL)").run();
+ const manager=await login(req('manager@example.com'),env);assert.equal(manager.status,200);
+ const managerCookie=manager.headers.get('set-cookie').split(';')[0];assert.equal((await currentMember(requestWithCookie(managerCookie),env)).role,'manager');
+ sqlite.prepare("DELETE FROM members WHERE id='manager'").run();
+ assert.equal(await currentMember(requestWithCookie(managerCookie),env),null);
+ const bye=await logout(requestWithCookie(session,'POST'),env);assert.equal(bye.status,200);assert(bye.headers.get('set-cookie').includes('Max-Age=0'));assert.equal(await currentMember(requestWithCookie(session),env),null);
+ console.log('PASS: fail-closed configuration, cross-origin protection, verified email, explicit owner, invitation, hashed secure sessions, revocation and logout');
+}finally{globalThis.fetch=realFetch;sqlite.close()}

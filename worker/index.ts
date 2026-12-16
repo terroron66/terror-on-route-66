@@ -1,3 +1,4 @@
+import {publicApply} from './apply.ts';
 import {configured,currentMember,json,login,logout,clearCookie,type Env} from './auth';
 import {getLive,postLive} from './live';
 import {alertSettings} from './alerts';
@@ -10,6 +11,7 @@ export default {
   if(!pathname.startsWith('/api/'))return env.ASSETS.fetch(req);
   try{
    if(!configured(env))return json({error:'HauntDesk Live is not configured yet.'},503);
+   if(pathname==='/api/apply')return await publicApply(req,env);
    if(pathname==='/api/invitations/info'&&req.method==='POST')return await inviteInfo(req,env);
    if(pathname==='/api/invitations/accept'&&req.method==='POST')return await acceptInvite(req,env);
    if(pathname==='/api/auth/login'&&req.method==='POST')return await login(req,env);

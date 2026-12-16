@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import {seed} from '../lib/haunt-model.ts';
+import {publicApply} from '../worker/apply.ts';
+const sql=new DatabaseSync(':memory:');
+for(const f of ['0001_initial','0002_sessions','0003_invite_links','0004_operations'])sql.exec(readFileSync(new URL('../migrations/'+f+'.sql',import.meta.url),'utf8'));
+function prepare(query,args=[]){return {bind(...v){return prepare(query,v)},async run(){return {meta:{changes:sql.prepare(query).run(...args).changes}}},async first(){return sql.prepare(query).get(...args)||null}}}
+const env={DB:{prepare},SUPABASE_SECRET_KEY:'test-not-a-real-secret'};
+const state=seed();sql.prepare('INSERT INTO workspace(id,version,data) VALUES(?,0,?)').run('terror',JSON.stringify(state));
+const origin='https://hauntdesklive.com',url=origin+'/api/apply?venue=terror';
+const input={demo:true,consent:true,name:'Demo Applicant',email:'fictional@example.test',phone:'',method:'email',position:'Scare Actor',experience:'Demo',availability:'Weekends'};
+const post=(data=input,source=origin)=>publicApply(new Request(url,{method:'POST',headers:{origin:source,'content-type':'application/json'},body:JSON.stringify(data)}),env);
+const get=()=>publicApply(new Request(url),env);
+assert.equal((await (await get()).json()).enabled,false);
+assert.equal((await post()).status,403);
+state.recruitment={enabled:true,positions:['Scare Actor']};sql.prepare('UPDATE workspace SET data=? WHERE id=?').run(JSON.stringify(state),'terror');
+assert.equal((await post(input,'https://other.test')).status,403);
+assert.equal((await post({...input,demo:false})).status,400);
+assert.equal((await post()).status,201);
+const row=SQL=>sql.prepare(SQL).get();const saved=JSON.parse(row('SELECT data FROM workspace').data);
+assert.equal(saved.applicants.length,1);assert.equal(saved.applicants[0].status,'new');assert.equal(saved.applicants[0].name,input.name);
+const publicData=await (await get()).json();assert.deepEqual(publicData.positions,['Scare Actor']);assert(!JSON.stringify(publicData).includes(input.email));
+for(let i=0;i<6;i++)assert.equal((await post({...input,website:'bot'})).status,400);
+assert.equal((await post()).status,429);
+sql.close();console.log('PASS: public form disabled by default, origin validation, demo consent, verified persistence, limited public metadata, honeypot and rate limit');

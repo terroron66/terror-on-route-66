@@ -1,0 +1,27 @@
+import assert from 'node:assert/strict';
+import {sections,seed,normalizeSections,mutate,activeSections} from '../lib/haunt-model.ts';
+const old=['Dead Inn Motel','St. Lucian’s Chapel & Cemetery','Hansley Bros Carnival','Dr. Hansley’s Biomedical Lab','Hansley Co. Junkyard'];
+assert.deepEqual(sections,['House','Cemetery/Church','Clown','Lab','Junkyard']);
+const state=seed();const owner={id:'o',role:'owner',name:'Owner',email:'o@example.test',crew_id:null};
+const n=state.nights[0];
+mutate(state,owner,{type:'generate',night:n.id});
+mutate(state,owner,{type:'publish',night:n.id});
+const slot=n.slots[0];const assignment=slot.assignment;
+mutate(state,owner,{type:'checkin',night:n.id,slot:slot.id,verifiedPresent:true,overrideReason:'Test in-person arrival'});
+mutate(state,owner,{type:'sectionStatus',night:n.id,section:'House',status:'ready'});
+mutate(state,owner,{type:'issue',night:n.id,section:'House',description:'Demo report'});
+const oldFor=key=>old[sections.indexOf(key)]??key;
+for(const c of state.crew){c.skills=c.skills.map(oldFor);c.preferred=oldFor(c.preferred)}
+for(const event of state.nights)for(const x of event.slots)x.section=oldFor(x.section);
+n.sectionOps={[old[0]]:n.sectionOps.House};
+state.issues[0].section=old[0];
+n.tasks=[{id:'open-brief',title:'Crew briefing completed',phase:'opening',done:true,by:'Owner',at:'2026-12-14'}];
+normalizeSections(state);
+assert.deepEqual(activeSections(n),sections);
+assert.equal(slot.assignment,assignment);assert.equal(slot.status,'in');assert(slot.checkIn);
+assert.equal(n.sectionOps.House.status,'ready');assert.equal(state.issues[0].section,'House');
+assert.equal(n.tasks[0].title,'Event Announcement Completed');assert(n.tasks[0].done);
+assert(state.crew.every(c=>c.skills.every(k=>sections.includes(k))));
+const snapshot=JSON.stringify(state);normalizeSections(state);assert.equal(JSON.stringify(state),snapshot);
+mutate(state,owner,{type:'sectionStatus',night:n.id,section:old[0],status:'hold'});assert.equal(n.sectionOps.House.status,'hold');
+console.log('PASS: legacy labels migrate without changing staff assignments, check-ins, readiness, completed tasks or issues; old-client commands remain compatible');
