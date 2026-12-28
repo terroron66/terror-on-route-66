@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Terror On Route 66 | Missouri's Most Extreme Haunted Attraction</title>
-<meta name="description" content="Experience Terror On Route 66, Missouri's Most Extreme Haunted Attraction, located in Sullivan, Missouri. Follow us for upcoming events and our 2027 season announcements.">
+<meta name="description" content="Welcome to St. Louis, haunt industry! Terror On Route 66 is open February 26 and 27, 2027, in Sullivan, Missouri. Tickets on sale soon!">
 <link rel="icon" href="logo.png">
 
 <!-- GROUNDTRUTH WEBSITE TRACKING PIXEL -->
@@ -74,6 +74,32 @@ button {
 
 img {
   max-width: 100%;
+}
+
+/* TOP ANNOUNCEMENT BANNER */
+
+.announcement-banner {
+  display: block;
+  width: 100%;
+  background: #b00000;
+  color: #ffffff;
+  text-align: center;
+  padding: 13px 18px;
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 1px solid #e00000;
+  transition: background .2s;
+}
+
+.announcement-banner:hover {
+  background: #d00000;
+}
+
+.announcement-banner span {
+  display: inline-block;
 }
 
 /* HEADER */
@@ -168,7 +194,85 @@ section p {
   text-align: center;
 }
 
-/* HOMEPAGE */
+/* FEBRUARY EVENT ANNOUNCEMENT */
+
+.february-event {
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    #380000 0%,
+    #140000 45%,
+    #050505 90%
+  );
+  border-bottom: 2px solid #8b0000;
+  text-align: center;
+  padding: 45px 20px;
+  overflow: hidden;
+}
+
+.february-event-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.event-kicker {
+  color: #ddd;
+  font-size: .95rem;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.february-event h1 {
+  font-family: "October Crow", Georgia, serif;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1.2;
+  color: #ffffff;
+  text-shadow: 0 0 25px rgba(200,0,0,.5);
+  margin: 0 0 20px;
+}
+
+.february-event h2 {
+  color: #e00000;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  margin: 10px 0;
+}
+
+.event-year {
+  color: #ffffff;
+  font-size: 1.25rem;
+  font-weight: bold;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.event-description {
+  max-width: 750px;
+  margin: 20px auto;
+  color: #ddd;
+  font-size: 1.1rem;
+}
+
+.tickets-coming-soon {
+  display: inline-block;
+  border: 2px solid #b00000;
+  background: rgba(0,0,0,.5);
+  color: #ffffff;
+  padding: 15px 30px;
+  font-size: 1.15rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 15px auto;
+  text-transform: uppercase;
+}
+
+.event-location {
+  color: #aaa;
+  font-size: .95rem;
+  margin-top: 10px;
+}
+
+/* HOMEPAGE VIDEO */
 
 .video-hero {
   background: radial-gradient(
@@ -423,6 +527,12 @@ section p {
   margin: 0 0 20px;
 }
 
+.schedule-date {
+  color: #ffffff !important;
+  font-weight: bold;
+  font-size: 1.25rem;
+}
+
 /* DIRECTIONS */
 
 .directions-section {
@@ -508,6 +618,20 @@ footer p {
 
 @media (max-width: 768px) {
 
+  .announcement-banner {
+    font-size: .85rem;
+    padding: 12px 10px;
+    letter-spacing: .5px;
+  }
+
+  .announcement-banner span {
+    display: block;
+  }
+
+  .banner-divider {
+    display: none !important;
+  }
+
   .header-logo {
     width: 350px;
   }
@@ -523,6 +647,15 @@ footer p {
 
   section {
     padding: 50px 18px;
+  }
+
+  .february-event {
+    padding: 35px 18px;
+  }
+
+  .event-kicker {
+    font-size: .8rem;
+    letter-spacing: 2px;
   }
 
   .admission-list {
@@ -559,6 +692,11 @@ footer p {
     padding: 13px 22px;
     font-size: .9rem;
   }
+
+  .tickets-coming-soon {
+    font-size: 1rem;
+    padding: 12px 20px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -575,6 +713,14 @@ footer p {
 </head>
 
 <body>
+
+<!-- TOP ANNOUNCEMENT BANNER -->
+
+<a href="#february-event" class="announcement-banner">
+  <span>WELCOME TO ST. LOUIS, HAUNT INDUSTRY!</span>
+  <span class="banner-divider">&nbsp; | &nbsp;</span>
+  <span>OPEN FEB 26 &amp; 27 - TICKETS ON SALE SOON</span>
+</a>
 
 <!-- HEADER -->
 
@@ -605,14 +751,61 @@ footer p {
 
 <main>
 
-<!-- HOMEPAGE -->
+<!-- FEBRUARY EVENT ANNOUNCEMENT -->
+
+<section class="february-event" id="february-event">
+
+  <div class="february-event-inner">
+
+    <div class="event-kicker">
+      Terror On Route 66 Welcomes the Haunt Industry
+    </div>
+
+    <h1>WELCOME TO ST. LOUIS, HAUNT INDUSTRY!</h1>
+
+    <h2>OPEN FEBRUARY 26 &amp; 27</h2>
+
+    <div class="event-year">2027</div>
+
+    <p class="event-description">
+      Coming to St. Louis for haunt industry weekend?
+      Make Terror On Route 66 part of your trip!
+      We're opening our doors for two special nights of terror.
+    </p>
+
+    <p class="event-description">
+      Event details, admission options, and ticket information
+      will be announced soon.
+    </p>
+
+    <div class="tickets-coming-soon">
+      TICKETS ON SALE SOON
+    </div>
+
+    <p class="event-location">
+      Terror On Route 66 &bull; Sullivan, Missouri
+    </p>
+
+    <a
+      href="https://www.facebook.com/TerrorOnRoute66/"
+      class="button"
+      target="_blank"
+      rel="noopener noreferrer">
+      FOLLOW US FOR EVENT UPDATES
+    </a>
+
+  </div>
+
+</section>
+
+<!-- HOMEPAGE VIDEO -->
 
 <section class="video-hero" id="homepage">
 
   <a
     href="#tickets"
     class="hero-ticket-link"
-    aria-label="Buy Tickets Now">
+    aria-label="Ticket Information">
 
     <img
       src="buyTicketNow.png"
@@ -708,6 +901,16 @@ footer p {
   <h2>BUY TICKETS</h2>
 
   <div class="ticket-intro">
+
+    <h3>FEBRUARY 26 &amp; 27, 2027</h3>
+
+    <div class="tickets-coming-soon">
+      TICKETS ON SALE SOON
+    </div>
+
+    <p>
+      February event ticket information will be announced soon.
+    </p>
 
     <h3>Welcome to Terror On Route 66 Haunted House!</h3>
 
@@ -856,8 +1059,7 @@ footer p {
     </p>
 
     <p>
-      Stay tuned for upcoming event announcements
-      and 2027 ticket releases!
+      Stay tuned for our February event ticket release!
     </p>
 
   </div>
@@ -1000,17 +1202,47 @@ footer p {
 
   <div class="schedule-box">
 
-    <h3>2027 DATES COMING SOON!</h3>
+    <h3>UPCOMING SPECIAL EVENT</h3>
 
-    <p>
-      Our next special event announcement is coming soon.
-      Keep an eye on our website and social media pages
-      for upcoming dates and ticket information.
+    <p class="schedule-date">
+      FRIDAY, FEBRUARY 26, 2027
+    </p>
+
+    <p class="schedule-date">
+      SATURDAY, FEBRUARY 27, 2027
     </p>
 
     <p>
-      The 2027 Halloween season schedule will be
-      announced at a later date.
+      Two special nights of terror during haunt industry weekend!
+    </p>
+
+    <p class="important-text">
+      Event hours and additional details coming soon.
+    </p>
+
+    <div class="tickets-coming-soon">
+      TICKETS ON SALE SOON
+    </div>
+
+    <div class="center">
+
+      <a
+        href="#february-event"
+        class="button">
+        EVENT INFORMATION
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="schedule-box">
+
+    <h3>2027 HALLOWEEN SEASON</h3>
+
+    <p>
+      Our 2027 Halloween season schedule will be announced
+      at a later date.
     </p>
 
     <a
