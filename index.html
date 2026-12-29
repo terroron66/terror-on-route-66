@@ -9,8 +9,6 @@
 
 <meta name="description" content="Welcome to St. Louis, Haunt Industry! Open February 26 & 27, 2027. Halloween Season opening September 24, 2027.">
 
-<!-- SOCIAL MEDIA LINK PREVIEW -->
-
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://scarestl.com/">
 <meta property="og:site_name" content="Terror On Route 66">
@@ -25,7 +23,7 @@
 
 <link rel="icon" href="logo.png">
 
-<!-- GROUNDTRUTH WEBSITE TRACKING PIXEL -->
+<!-- GROUNDTRUTH TRACKING PIXEL -->
 
 <script>
 window.GTPX_DEBUG = false;
@@ -121,36 +119,90 @@ img {
   display: inline-block;
 }
 
-/* HEADER */
+/* CINEMATIC HEADER ARTWORK */
 
 header {
-  background: #050505;
-  padding: 8px 12px 18px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #000;
   text-align: center;
   border-bottom: 2px solid #8b0000;
+}
+
+.header-branding {
   position: relative;
-  z-index: 2;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(240px, 31.25vw, 600px);
+  padding: 20px 12px 30px;
+  overflow: hidden;
+}
+
+.header-artwork {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-image: url("header-bg.png");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+.header-shading {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    transparent 75%,
+    rgba(0,0,0,.3) 90%,
+    #000 100%
+  );
 }
 
 .header-logo {
   display: block;
-  width: 420px;
-  max-width: 95%;
+  width: clamp(300px, 29vw, 520px);
+  max-width: 90%;
+  height: auto;
   margin: 0 auto;
+  filter: drop-shadow(0 3px 8px #000)
+          drop-shadow(0 0 15px rgba(0,0,0,.8));
+}
+
+.logo-link {
+  display: block;
+  width: 100%;
+  text-decoration: none;
 }
 
 .tagline {
+  position: relative;
   font-family: "October Crow", Georgia, serif;
-  font-size: 1.8rem;
+  font-size: clamp(1.2rem, 2vw, 1.9rem);
+  color: #fff;
   margin: -12px 0 0;
+  text-shadow:
+    2px 2px 3px #000,
+    0 0 10px #000,
+    0 0 20px #000;
 }
 
 .tagline span {
-  color: #d00000;
+  color: #ff2525;
 }
 
 nav {
-  margin-top: 14px;
+  position: relative;
+  background: #050505;
+  padding: 12px 10px;
+  border-top: 1px solid rgba(150,0,0,.4);
 }
 
 nav a {
@@ -161,6 +213,7 @@ nav a {
   font-size: .95rem;
   font-weight: bold;
   text-transform: uppercase;
+  transition: color .2s;
 }
 
 nav a:hover {
@@ -450,7 +503,6 @@ section p {
   --timer-color: #ff2525;
   --timer-border: #700000;
   --timer-background: #180303;
-
   position: relative;
   background: linear-gradient(
     160deg,
@@ -556,8 +608,6 @@ section p {
 .countdown-clock[hidden] {
   display: none;
 }
-
-/* SEASON INFORMATION */
 
 .season-coming-soon {
   max-width: 800px;
@@ -809,7 +859,7 @@ footer p {
   font-size: 1.5rem;
 }
 
-/* MOBILE */
+/* MOBILE RESPONSIVENESS */
 
 @media (max-width: 768px) {
 
@@ -827,12 +877,38 @@ footer p {
     display: none !important;
   }
 
+  .header-branding {
+    min-height: 240px;
+    padding: 15px 10px 20px;
+  }
+
+  .header-artwork {
+    background-size: 100% auto;
+    background-position: center center;
+  }
+
+  .header-shading {
+    background: linear-gradient(
+      to bottom,
+      #000 0%,
+      transparent 25%,
+      transparent 70%,
+      #000 100%
+    );
+  }
+
   .header-logo {
-    width: 350px;
+    width: 330px;
+    max-width: 75%;
   }
 
   .tagline {
     font-size: 1.35rem;
+    margin-top: -8px;
+  }
+
+  nav {
+    padding: 8px 6px;
   }
 
   nav a {
@@ -892,6 +968,16 @@ footer p {
 
 @media (max-width: 430px) {
 
+  .header-branding {
+    min-height: 200px;
+    padding: 10px 8px 15px;
+  }
+
+  .header-logo {
+    width: 290px;
+    max-width: 72%;
+  }
+
   .tagline {
     font-size: 1.15rem;
   }
@@ -945,19 +1031,26 @@ footer p {
   <span>OPEN FEB 26 &amp; 27 - TICKETS ON SALE SOON</span>
 </a>
 
-<!-- HEADER -->
+<!-- CINEMATIC HEADER -->
 
 <header id="home">
 
-  <a href="#home">
-    <img
-      src="logo.png"
-      alt="Terror On Route 66 Haunted House"
-      class="header-logo">
-  </a>
+  <div class="header-branding">
 
-  <div class="tagline">
-    Missouri's Most <span>EXTREME</span> Haunted Attraction!
+    <div class="header-artwork" aria-hidden="true"></div>
+    <div class="header-shading" aria-hidden="true"></div>
+
+    <a href="#home" class="logo-link">
+      <img
+        src="logo.png"
+        alt="Terror On Route 66 Haunted House"
+        class="header-logo">
+    </a>
+
+    <div class="tagline">
+      Missouri's Most <span>EXTREME</span> Haunted Attraction!
+    </div>
+
   </div>
 
   <nav>
@@ -1026,10 +1119,8 @@ footer p {
 
 <section class="video-hero" id="homepage">
 
-  <a
-    href="#tickets"
-    class="hero-ticket-link"
-    aria-label="Ticket Information">
+  <a href="#tickets" class="hero-ticket-link"
+     aria-label="Ticket Information">
 
     <img
       src="buyTicketNow.png"
@@ -1090,7 +1181,6 @@ footer p {
 </section>
 
 <!-- 2027 HALLOWEEN SEASON -->
-<!-- Replaces the previous "The Terror Never Ends" section. -->
 
 <section class="season-section" id="season2027">
 
@@ -1265,8 +1355,6 @@ footer p {
 
     </div>
 
-    <!-- UPCOMING SEASON INFORMATION -->
-
     <div class="season-coming-soon">
 
       <h3>MORE INFORMATION COMING SOON</h3>
@@ -1339,32 +1427,24 @@ footer p {
   <div class="admission-list">
 
     <div class="admission-option">
-
       <h3>GENERAL ADMISSION</h3>
-
       <p>
         General Admission is your traditional haunted house
         walk-through with jump scares and skits.
         No touch involved.
       </p>
-
     </div>
 
     <div class="admission-option">
-
       <h3>FAST PASS</h3>
-
       <p>
         Skip the General Admission line and enjoy a shorter
         wait time.
       </p>
-
     </div>
 
     <div class="admission-option">
-
       <h3>INTERACTIVE TOUCH PASS</h3>
-
       <p>
         <strong>Ages 10+.</strong>
         All minors under the age of 18
@@ -1376,13 +1456,10 @@ footer p {
         arms and neck.
         <strong>No inappropriate or harmful touching.</strong>
       </p>
-
     </div>
 
     <div class="admission-option">
-
       <h3>RATED R PASS</h3>
-
       <p>
         <strong>18+ ONLY.</strong>
         WARNING: DARK HUMOR, ADULT LANGUAGE AND INTENSE CONTACT.
@@ -1397,13 +1474,10 @@ footer p {
         Rated R Pass participants cannot enter the attraction
         in a group with guests who do not have Rated R Passes.
       </p>
-
     </div>
 
     <div class="admission-option">
-
       <h3>TERROR PASS</h3>
-
       <p>
         Includes:
         <strong>
@@ -1412,13 +1486,10 @@ footer p {
         </strong>
         Applicable age restrictions apply.
       </p>
-
     </div>
 
     <div class="admission-option">
-
       <h3>VIP TERROR PASS</h3>
-
       <p>
         Includes:
         <strong>
@@ -1427,7 +1498,6 @@ footer p {
         </strong>
         Applicable age restrictions apply.
       </p>
-
     </div>
 
   </div>
@@ -1629,13 +1699,9 @@ footer p {
     </div>
 
     <div class="center">
-
-      <a
-        href="#february-event"
-        class="button">
+      <a href="#february-event" class="button">
         EVENT INFORMATION
       </a>
-
     </div>
 
   </div>
@@ -1901,7 +1967,6 @@ function updateCountdown(prefix, target, now) {
 
   document.getElementById(prefix + "-seconds").textContent =
     String(seconds).padStart(2, "0");
-
 }
 
 function updateAllCountdowns() {
@@ -1910,7 +1975,6 @@ function updateAllCountdowns() {
 
   updateCountdown("opening", openingTarget, now);
   updateCountdown("halloween", halloweenTarget, now);
-
 }
 
 updateAllCountdowns();
@@ -1970,7 +2034,6 @@ function toggleSound() {
       ? "Turn video sound off"
       : "Turn video sound on"
   );
-
 }
 
 /* AUTOMATIC COPYRIGHT YEAR */
@@ -1980,12 +2043,14 @@ document.getElementById("copyrightYear").textContent =
 
 </script>
 
-<!-- Complete replacement index.html.
-     Countdown section moved below the promotional video.
-     Previous standalone season announcement removed.
-     Existing website links and tracking pixel retained.
-     Not yet deployed or tested on the live website. -->
+<!--
+HEADER UPDATE:
+Uses header-bg.png.
+Existing logo and navigation retained.
+Responsive desktop and mobile artwork positioning.
+Full website background remains unchanged.
+Header alignment has not yet been tested on the live website.
+-->
 
 </body>
 </html>
-
