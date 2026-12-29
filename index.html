@@ -4,11 +4,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Terror On Route 66 | Missouri's Most Extreme Haunted Attraction</title>
-<meta name="description" content="Welcome to St. Louis, haunt industry! Terror On Route 66 is open February 26 and 27, 2027, in Sullivan, Missouri. Tickets on sale soon!">
+
+<meta name="description" content="Welcome to St. Louis, Haunt Industry! Open February 26 & 27, 2027. Halloween Season opening September 24, 2027.">
+
+<!-- SOCIAL MEDIA LINK PREVIEW -->
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://scarestl.com/">
+<meta property="og:site_name" content="Terror On Route 66">
+<meta property="og:title" content="Terror On Route 66 | Missouri's Most Extreme Haunted Attraction">
+<meta property="og:description" content="Welcome to St. Louis, Haunt Industry! OPEN FEB 26 & 27 - Tickets on sale soon!">
+<meta property="og:image" content="https://scarestl.com/logo.png">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Terror On Route 66">
+<meta name="twitter:description" content="OPEN FEB 26 & 27 - Tickets on sale soon!">
+<meta name="twitter:image" content="https://scarestl.com/logo.png">
+
 <link rel="icon" href="logo.png">
 
 <!-- GROUNDTRUTH WEBSITE TRACKING PIXEL -->
+
 <script>
 window.GTPX_DEBUG = false;
 (function(g,r,o,u,n,d,t) {
@@ -29,6 +47,7 @@ gtpx('pageview');
 </script>
 
 <style>
+
 @font-face {
   font-family: "October Crow";
   src: url("./October%20Crow.ttf") format("truetype");
@@ -82,7 +101,7 @@ img {
   display: block;
   width: 100%;
   background: #b00000;
-  color: #ffffff;
+  color: #fff;
   text-align: center;
   padding: 13px 18px;
   font-size: 1rem;
@@ -194,7 +213,7 @@ section p {
   text-align: center;
 }
 
-/* FEBRUARY EVENT ANNOUNCEMENT */
+/* FEBRUARY EVENT */
 
 .february-event {
   background: radial-gradient(
@@ -227,7 +246,7 @@ section p {
   font-family: "October Crow", Georgia, serif;
   font-size: clamp(2.2rem, 6vw, 4rem);
   line-height: 1.2;
-  color: #ffffff;
+  color: #fff;
   text-shadow: 0 0 25px rgba(200,0,0,.5);
   margin: 0 0 20px;
 }
@@ -239,7 +258,7 @@ section p {
 }
 
 .event-year {
-  color: #ffffff;
+  color: #fff;
   font-size: 1.25rem;
   font-weight: bold;
   letter-spacing: 4px;
@@ -257,7 +276,7 @@ section p {
   display: inline-block;
   border: 2px solid #b00000;
   background: rgba(0,0,0,.5);
-  color: #ffffff;
+  color: #fff;
   padding: 15px 30px;
   font-size: 1.15rem;
   font-weight: bold;
@@ -363,26 +382,202 @@ section p {
   object-fit: contain;
 }
 
-/* SEASON ANNOUNCEMENT */
+/* 2027 HALLOWEEN SEASON */
 
-.season-announcement {
-  background: #0c0c0c;
-  border-top: 1px solid #400000;
-  border-bottom: 1px solid #400000;
+.season-section {
+  background: radial-gradient(
+    ellipse at top,
+    #200000 0%,
+    #0c0505 35%,
+    #050505 75%
+  );
+  border-top: 1px solid #500000;
+  border-bottom: 2px solid #8b0000;
   text-align: center;
-  padding: 50px 20px;
+  padding: 60px 20px;
+  overflow: hidden;
 }
 
-.season-announcement h2 {
-  color: #fff;
-  margin-bottom: 15px;
+.season-inner {
+  max-width: 1100px;
+  margin: 0 auto;
 }
 
-.season-announcement h3 {
-  color: #d00000;
+.season-year {
   font-family: "October Crow", Georgia, serif;
-  font-size: clamp(1.5rem, 4vw, 2.3rem);
-  margin: 10px 0 20px;
+  font-size: clamp(4rem, 10vw, 7rem);
+  line-height: 1;
+  color: #c00000;
+  text-shadow:
+    0 0 20px rgba(200,0,0,.45),
+    0 5px 15px #000;
+  margin-bottom: 10px;
+}
+
+.season-title {
+  font-family: "October Crow", Georgia, serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  line-height: 1.2;
+  color: #fff;
+  margin: 0 0 20px;
+}
+
+.season-subtitle {
+  font-family: "October Crow", Georgia, serif;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  color: #e00000;
+  margin: 20px 0 10px;
+}
+
+.season-description {
+  color: #ccc;
+  font-size: 1.05rem;
+  max-width: 700px;
+  margin: 0 auto 30px;
+}
+
+/* LIVE COUNTDOWNS */
+
+.countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 24px;
+  max-width: 1050px;
+  margin: 35px auto;
+}
+
+.countdown-card {
+  --timer-color: #ff2525;
+  --timer-border: #700000;
+  --timer-background: #180303;
+
+  position: relative;
+  background: linear-gradient(
+    160deg,
+    var(--timer-background),
+    #080808 80%
+  );
+  border: 1px solid var(--timer-border);
+  border-radius: 6px;
+  padding: 25px 18px 15px;
+  overflow: hidden;
+  box-shadow: 0 0 25px rgba(0,0,0,.5);
+}
+
+.countdown-card.halloween {
+  --timer-color: #ff8a19;
+  --timer-border: #783800;
+  --timer-background: #211003;
+}
+
+.countdown-kicker {
+  font-size: .7rem;
+  letter-spacing: 3px;
+  color: #bbb;
+  text-transform: uppercase;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.countdown-title {
+  font-family: "October Crow", Georgia, serif;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  color: var(--timer-color);
+  line-height: 1.2;
+  margin: 0 0 12px;
+  text-shadow: 0 0 18px var(--timer-border);
+}
+
+.countdown-date {
+  font-size: .85rem;
+  color: #ddd;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin: 0 0 22px;
+}
+
+.countdown-clock {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 8px;
+}
+
+.countdown-unit {
+  background: #050505;
+  border: 1px solid var(--timer-border);
+  border-radius: 4px;
+  padding: 14px 3px 10px;
+  min-width: 0;
+}
+
+.countdown-number {
+  display: block;
+  font-family: "Courier New", monospace;
+  font-size: clamp(1.5rem, 3.5vw, 2.8rem);
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--timer-color);
+  text-shadow: 0 0 12px var(--timer-border);
+}
+
+.countdown-label {
+  display: block;
+  font-size: .62rem;
+  color: #ccc;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-top: 8px;
+}
+
+.countdown-drips {
+  display: block;
+  width: 100%;
+  height: 22px;
+  color: var(--timer-border);
+  margin: 0 auto 12px;
+}
+
+.countdown-tagline {
+  font-family: "October Crow", Georgia, serif;
+  font-size: 1.1rem;
+  color: var(--timer-color);
+  margin: 12px 0 5px;
+}
+
+.countdown-finished {
+  color: var(--timer-color);
+  font-family: "October Crow", Georgia, serif;
+  font-size: 1.8rem;
+  padding: 20px 5px;
+}
+
+.countdown-finished[hidden],
+.countdown-clock[hidden] {
+  display: none;
+}
+
+/* SEASON INFORMATION */
+
+.season-coming-soon {
+  max-width: 800px;
+  margin: 40px auto 0;
+  padding: 30px 15px 0;
+  border-top: 1px solid #650000;
+}
+
+.season-coming-soon h3 {
+  font-family: "October Crow", Georgia, serif;
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  color: #e00000;
+  margin: 0 0 20px;
+}
+
+.season-footer {
+  font-family: "October Crow", Georgia, serif;
+  font-size: 1.2rem;
+  color: #999;
+  margin-top: 25px;
 }
 
 /* TICKETS */
@@ -528,7 +723,7 @@ section p {
 }
 
 .schedule-date {
-  color: #ffffff !important;
+  color: #fff !important;
   font-weight: bold;
   font-size: 1.25rem;
 }
@@ -581,7 +776,7 @@ section p {
 /* CONTACT */
 
 .contact-section {
-  background: #111;
+  background: #080808;
 }
 
 .contact-logo {
@@ -658,6 +853,24 @@ footer p {
     letter-spacing: 2px;
   }
 
+  .season-section {
+    padding: 45px 15px;
+  }
+
+  .countdown-grid {
+    grid-template-columns: 1fr;
+    max-width: 500px;
+    gap: 20px;
+  }
+
+  .countdown-number {
+    font-size: clamp(1.5rem, 6vw, 2.8rem);
+  }
+
+  .countdown-card {
+    padding: 22px 12px 15px;
+  }
+
   .admission-list {
     grid-template-columns: 1fr;
   }
@@ -697,6 +910,15 @@ footer p {
     font-size: 1rem;
     padding: 12px 20px;
   }
+
+  .countdown-clock {
+    gap: 5px;
+  }
+
+  .countdown-label {
+    font-size: .55rem;
+    letter-spacing: .5px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -709,6 +931,7 @@ footer p {
     transition: none !important;
   }
 }
+
 </style>
 </head>
 
@@ -740,6 +963,7 @@ footer p {
   <nav>
     <a href="#home">HOME</a>
     <a href="#tickets">BUY TICKETS</a>
+    <a href="#season2027">2027 SEASON</a>
     <a href="#warning">WARNING!</a>
     <a href="#schedule">SCHEDULE</a>
     <a href="#directions">DIRECTIONS</a>
@@ -865,32 +1089,212 @@ footer p {
 
 </section>
 
-<!-- SEASON ANNOUNCEMENT -->
+<!-- 2027 HALLOWEEN SEASON -->
+<!-- Replaces the previous "The Terror Never Ends" section. -->
 
-<section class="season-announcement">
+<section class="season-section" id="season2027">
 
-  <h2>THE TERROR NEVER ENDS.</h2>
+  <div class="season-inner">
 
-  <h3>MORE TERROR COMING IN 2027!</h3>
+    <div class="season-year">2027</div>
 
-  <p>
-    Thank you to everyone who joined us for our 2026 season!
-    We're already preparing for another year of unforgettable
-    scares, special events, and absolute madness.
-  </p>
+    <h2 class="season-title">HALLOWEEN SEASON</h2>
 
-  <p>
-    Follow us on social media for upcoming event announcements,
-    ticket releases, and everything happening at Terror On Route 66.
-  </p>
+    <h3 class="season-subtitle">THE TERROR RETURNS.</h3>
 
-  <a
-    href="https://www.facebook.com/TerrorOnRoute66/"
-    class="button"
-    target="_blank"
-    rel="noopener noreferrer">
-    FOLLOW US FOR UPDATES
-  </a>
+    <p class="season-description">
+      A new season. New nightmares. More reasons to scream.
+    </p>
+
+    <div class="countdown-grid">
+
+      <!-- OPENING NIGHT COUNTDOWN -->
+
+      <div class="countdown-card">
+
+        <div class="countdown-kicker">
+          THE COUNTDOWN TO
+        </div>
+
+        <h3 class="countdown-title">
+          OPENING NIGHT
+        </h3>
+
+        <div class="countdown-date">
+          FRIDAY &bull; SEPTEMBER 24, 2027
+        </div>
+
+        <div
+          class="countdown-clock"
+          id="opening-clock"
+          role="timer"
+          aria-label="Countdown to opening night">
+
+          <div class="countdown-unit">
+            <span class="countdown-number" id="opening-days">--</span>
+            <span class="countdown-label">DAYS</span>
+          </div>
+
+          <div class="countdown-unit">
+            <span class="countdown-number" id="opening-hours">--</span>
+            <span class="countdown-label">HOURS</span>
+          </div>
+
+          <div class="countdown-unit">
+            <span class="countdown-number" id="opening-minutes">--</span>
+            <span class="countdown-label">MINS</span>
+          </div>
+
+          <div class="countdown-unit">
+            <span class="countdown-number" id="opening-seconds">--</span>
+            <span class="countdown-label">SECS</span>
+          </div>
+
+        </div>
+
+        <div
+          class="countdown-finished"
+          id="opening-finished"
+          hidden>
+          THE WAIT IS OVER.<br>
+          THE TERROR HAS RETURNED.
+        </div>
+
+        <svg
+          class="countdown-drips"
+          viewBox="0 0 400 25"
+          preserveAspectRatio="none"
+          aria-hidden="true">
+
+          <path
+            fill="currentColor"
+            d="M0 0 H400 V3
+            H370 V12 Q365 25 360 12 V3
+            H310 V7 Q305 17 300 7 V3
+            H250 V14 Q245 25 240 14 V3
+            H190 V8 Q185 20 180 8 V3
+            H130 V13 Q125 25 120 13 V3
+            H65 V9 Q60 20 55 9 V3
+            H0 Z">
+          </path>
+
+        </svg>
+
+        <div class="countdown-tagline">
+          THE TERROR RETURNS.
+        </div>
+
+      </div>
+
+      <!-- HALLOWEEN COUNTDOWN -->
+
+      <div class="countdown-card halloween">
+
+        <div class="countdown-kicker">
+          THE COUNTDOWN TO
+        </div>
+
+        <h3 class="countdown-title">
+          HALLOWEEN
+        </h3>
+
+        <div class="countdown-date">
+          SUNDAY &bull; OCTOBER 31, 2027
+        </div>
+
+        <div
+          class="countdown-clock"
+          id="halloween-clock"
+          role="timer"
+          aria-label="Countdown to Halloween">
+
+          <div class="countdown-unit">
+            <span class="countdown-number" id="halloween-days">--</span>
+            <span class="countdown-label">DAYS</span>
+          </div>
+
+          <div class="countdown-unit">
+            <span class="countdown-number" id="halloween-hours">--</span>
+            <span class="countdown-label">HOURS</span>
+          </div>
+
+          <div class="countdown-unit">
+            <span class="countdown-number" id="halloween-minutes">--</span>
+            <span class="countdown-label">MINS</span>
+          </div>
+
+          <div class="countdown-unit">
+            <span class="countdown-number" id="halloween-seconds">--</span>
+            <span class="countdown-label">SECS</span>
+          </div>
+
+        </div>
+
+        <div
+          class="countdown-finished"
+          id="halloween-finished"
+          hidden>
+          HAPPY HALLOWEEN!
+        </div>
+
+        <svg
+          class="countdown-drips"
+          viewBox="0 0 400 25"
+          preserveAspectRatio="none"
+          aria-hidden="true">
+
+          <path
+            fill="currentColor"
+            d="M0 0 H400 V3
+            H370 V12 Q365 25 360 12 V3
+            H310 V7 Q305 17 300 7 V3
+            H250 V14 Q245 25 240 14 V3
+            H190 V8 Q185 20 180 8 V3
+            H130 V13 Q125 25 120 13 V3
+            H65 V9 Q60 20 55 9 V3
+            H0 Z">
+          </path>
+
+        </svg>
+
+        <div class="countdown-tagline">
+          EVERY DAY IS HALLOWEEN.
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- UPCOMING SEASON INFORMATION -->
+
+    <div class="season-coming-soon">
+
+      <h3>MORE INFORMATION COMING SOON</h3>
+
+      <p>
+        Our 2027 Halloween season is already in the works!
+      </p>
+
+      <p>
+        Stay tuned for our full season schedule, ticket prices,
+        attraction updates, special events, and more.
+      </p>
+
+      <a
+        href="https://www.facebook.com/TerrorOnRoute66/"
+        class="button"
+        target="_blank"
+        rel="noopener noreferrer">
+        FOLLOW US FOR UPDATES
+      </a>
+
+      <div class="season-footer">
+        THE TERROR NEVER ENDS.
+      </div>
+
+    </div>
+
+  </div>
 
 </section>
 
@@ -1240,17 +1644,22 @@ footer p {
 
     <h3>2027 HALLOWEEN SEASON</h3>
 
-    <p>
-      Our 2027 Halloween season schedule will be announced
-      at a later date.
+    <p class="schedule-date">
+      OPENING NIGHT
     </p>
 
-    <a
-      href="https://www.facebook.com/TerrorOnRoute66/"
-      class="button"
-      target="_blank"
-      rel="noopener noreferrer">
-      STAY UPDATED
+    <p class="schedule-date">
+      FRIDAY, SEPTEMBER 24, 2027
+    </p>
+
+    <p>
+      Our full 2027 Halloween season schedule,
+      operating hours, and ticket information
+      will be announced soon.
+    </p>
+
+    <a href="#season2027" class="button">
+      2027 SEASON INFORMATION
     </a>
 
   </div>
@@ -1415,7 +1824,7 @@ footer p {
 <footer>
 
   <p>
-    © <span id="copyrightYear">2026</span>
+    &copy; <span id="copyrightYear">2027</span>
     Terror On Route 66. All Rights Reserved.
   </p>
 
@@ -1428,6 +1837,95 @@ footer p {
 <!-- JAVASCRIPT -->
 
 <script>
+
+/* LIVE COUNTDOWN TARGETS */
+/* Central Daylight Time - Missouri */
+/* Opening night targets midnight until hours are confirmed. */
+
+const openingTarget = new Date(
+  "2027-09-24T00:00:00-05:00"
+).getTime();
+
+const halloweenTarget = new Date(
+  "2027-10-31T00:00:00-05:00"
+).getTime();
+
+const halloweenEnd = new Date(
+  "2027-11-01T00:00:00-05:00"
+).getTime();
+
+function updateCountdown(prefix, target, now) {
+
+  const remaining = target - now;
+
+  const clock = document.getElementById(prefix + "-clock");
+  const finished = document.getElementById(prefix + "-finished");
+
+  if (remaining <= 0) {
+
+    clock.hidden = true;
+    finished.hidden = false;
+
+    if (prefix === "halloween" && now >= halloweenEnd) {
+      finished.textContent = "HALLOWEEN NEVER ENDS.";
+    }
+
+    return;
+  }
+
+  clock.hidden = false;
+  finished.hidden = true;
+
+  const totalSeconds = Math.ceil(remaining / 1000);
+
+  const days = Math.floor(totalSeconds / 86400);
+
+  const hours = Math.floor(
+    (totalSeconds % 86400) / 3600
+  );
+
+  const minutes = Math.floor(
+    (totalSeconds % 3600) / 60
+  );
+
+  const seconds = totalSeconds % 60;
+
+  document.getElementById(prefix + "-days").textContent =
+    String(days).padStart(2, "0");
+
+  document.getElementById(prefix + "-hours").textContent =
+    String(hours).padStart(2, "0");
+
+  document.getElementById(prefix + "-minutes").textContent =
+    String(minutes).padStart(2, "0");
+
+  document.getElementById(prefix + "-seconds").textContent =
+    String(seconds).padStart(2, "0");
+
+}
+
+function updateAllCountdowns() {
+
+  const now = Date.now();
+
+  updateCountdown("opening", openingTarget, now);
+  updateCountdown("halloween", halloweenTarget, now);
+
+}
+
+updateAllCountdowns();
+
+setInterval(updateAllCountdowns, 1000);
+
+document.addEventListener("visibilitychange", function() {
+
+  if (!document.hidden) {
+    updateAllCountdowns();
+  }
+
+});
+
+/* HOMEPAGE VIDEO SOUND */
 
 let videoSoundOn = false;
 
@@ -1475,10 +1973,19 @@ function toggleSound() {
 
 }
 
+/* AUTOMATIC COPYRIGHT YEAR */
+
 document.getElementById("copyrightYear").textContent =
   new Date().getFullYear();
 
 </script>
 
+<!-- Complete replacement index.html.
+     Countdown section moved below the promotional video.
+     Previous standalone season announcement removed.
+     Existing website links and tracking pixel retained.
+     Not yet deployed or tested on the live website. -->
+
 </body>
 </html>
+
