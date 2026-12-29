@@ -121,10 +121,6 @@ img {
 }
 
 /* CINEMATIC HEADER */
-/* Corrected to preserve the complete 1920 x 500 artwork.
-   The image is no longer cropped or zoomed using background-size: cover.
-   Mobile tagline placement is adjusted for readability.
-   Updated alignment has not yet been tested on the live website. */
 
 header {
   position: relative;
@@ -195,6 +191,8 @@ header {
   color: #ff2525;
 }
 
+/* NAVIGATION */
+
 nav {
   position: relative;
   background: #050505;
@@ -261,84 +259,6 @@ section p {
 
 .center {
   text-align: center;
-}
-
-/* FEBRUARY EVENT */
-
-.february-event {
-  background: radial-gradient(
-    ellipse at 50% 25%,
-    #380000 0%,
-    #140000 45%,
-    #050505 90%
-  );
-  border-bottom: 2px solid #8b0000;
-  text-align: center;
-  padding: 45px 20px;
-  overflow: hidden;
-}
-
-.february-event-inner {
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-.event-kicker {
-  color: #ddd;
-  font-size: .95rem;
-  font-weight: bold;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 15px;
-}
-
-.february-event h1 {
-  font-family: "October Crow", Georgia, serif;
-  font-size: clamp(2.2rem, 6vw, 4rem);
-  line-height: 1.2;
-  color: #fff;
-  text-shadow: 0 0 25px rgba(200,0,0,.5);
-  margin: 0 0 20px;
-}
-
-.february-event h2 {
-  color: #e00000;
-  font-size: clamp(2rem, 6vw, 3.5rem);
-  margin: 10px 0;
-}
-
-.event-year {
-  color: #fff;
-  font-size: 1.25rem;
-  font-weight: bold;
-  letter-spacing: 4px;
-  margin-bottom: 20px;
-}
-
-.event-description {
-  max-width: 750px;
-  margin: 20px auto;
-  color: #ddd;
-  font-size: 1.1rem;
-}
-
-.tickets-coming-soon {
-  display: inline-block;
-  border: 2px solid #b00000;
-  background: rgba(0,0,0,.5);
-  color: #fff;
-  padding: 15px 30px;
-  font-size: 1.15rem;
-  font-weight: bold;
-  letter-spacing: 2px;
-  margin: 15px auto;
-  text-transform: uppercase;
-}
-
-.event-location {
-  color: #aaa;
-  font-size: .95rem;
-  margin-top: 10px;
 }
 
 /* HOMEPAGE VIDEO */
@@ -430,6 +350,84 @@ section p {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+/* FEBRUARY EVENT */
+
+.february-event {
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    #380000 0%,
+    #140000 45%,
+    #050505 90%
+  );
+  border-bottom: 2px solid #8b0000;
+  text-align: center;
+  padding: 45px 20px;
+  overflow: hidden;
+}
+
+.february-event-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.event-kicker {
+  color: #ddd;
+  font-size: .95rem;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.february-event h1 {
+  font-family: "October Crow", Georgia, serif;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 0 0 25px rgba(200,0,0,.5);
+  margin: 0 0 20px;
+}
+
+.february-event h2 {
+  color: #e00000;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  margin: 10px 0;
+}
+
+.event-year {
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: bold;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.event-description {
+  max-width: 750px;
+  margin: 20px auto;
+  color: #ddd;
+  font-size: 1.1rem;
+}
+
+.tickets-coming-soon {
+  display: inline-block;
+  border: 2px solid #b00000;
+  background: rgba(0,0,0,.5);
+  color: #fff;
+  padding: 15px 30px;
+  font-size: 1.15rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 15px auto;
+  text-transform: uppercase;
+}
+
+.event-location {
+  color: #aaa;
+  font-size: .95rem;
+  margin-top: 10px;
 }
 
 /* 2027 HALLOWEEN SEASON */
@@ -997,19 +995,26 @@ footer p {
 </style>
 </head>
 
-<body>
+<body id="home">
 
 <!-- TOP ANNOUNCEMENT BANNER -->
 
-<a href="#february-event" class="announcement-banner">
+<a
+  href="#february-event"
+  class="announcement-banner"
+  id="announcementBanner"
+>
   <span>WELCOME TO ST. LOUIS, HAUNT INDUSTRY!</span>
   <span class="banner-divider">&nbsp; | &nbsp;</span>
   <span>OPEN FEB 26 &amp; 27 - TICKETS ON SALE SOON</span>
 </a>
 
 <!-- CINEMATIC HEADER -->
+<!-- Updated to head-bg2.png.
+     Existing image dimensions and placement retained.
+     New image alignment has not been verified on the live site. -->
 
-<header id="home">
+<header>
 
   <div class="header-branding">
 
@@ -1017,7 +1022,7 @@ footer p {
 
       <img
         class="header-artwork"
-        src="header-bg.png"
+        src="head-bg2.png"
         alt=""
         width="1920"
         height="500"
@@ -1042,7 +1047,7 @@ footer p {
   </div>
 
   <nav>
-    <a href="#home">HOME</a>
+    <a href="#home" id="homeNavigation">HOME</a>
     <a href="#tickets">BUY TICKETS</a>
     <a href="#season2027">2027 SEASON</a>
     <a href="#warning">WARNING!</a>
@@ -1055,54 +1060,6 @@ footer p {
 </header>
 
 <main>
-
-<!-- FEBRUARY EVENT -->
-
-<section class="february-event" id="february-event">
-
-  <div class="february-event-inner">
-
-    <div class="event-kicker">
-      Terror On Route 66 Welcomes the Haunt Industry
-    </div>
-
-    <h1>WELCOME TO ST. LOUIS, HAUNT INDUSTRY!</h1>
-
-    <h2>OPEN FEBRUARY 26 &amp; 27</h2>
-
-    <div class="event-year">2027</div>
-
-    <p class="event-description">
-      Coming to St. Louis for haunt industry weekend?
-      Make Terror On Route 66 part of your trip!
-      We're opening our doors for two special nights of terror.
-    </p>
-
-    <p class="event-description">
-      Event details, admission options, and ticket information
-      will be announced soon.
-    </p>
-
-    <div class="tickets-coming-soon">
-      TICKETS ON SALE SOON
-    </div>
-
-    <p class="event-location">
-      Terror On Route 66 &bull; Sullivan, Missouri
-    </p>
-
-    <a
-      href="https://www.facebook.com/TerrorOnRoute66/"
-      class="button"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      FOLLOW US FOR EVENT UPDATES
-    </a>
-
-  </div>
-
-</section>
 
 <!-- HOMEPAGE VIDEO -->
 
@@ -1172,6 +1129,54 @@ footer p {
       aria-label="Terror On Route 66 on TikTok"
     >
       <img src="tticon.png" alt="TikTok">
+    </a>
+
+  </div>
+
+</section>
+
+<!-- FEBRUARY EVENT -->
+
+<section class="february-event" id="february-event">
+
+  <div class="february-event-inner">
+
+    <div class="event-kicker">
+      Terror On Route 66 Welcomes the Haunt Industry
+    </div>
+
+    <h1>WELCOME TO ST. LOUIS, HAUNT INDUSTRY!</h1>
+
+    <h2>OPEN FEBRUARY 26 &amp; 27</h2>
+
+    <div class="event-year">2027</div>
+
+    <p class="event-description">
+      Coming to St. Louis for haunt industry weekend?
+      Make Terror On Route 66 part of your trip!
+      We're opening our doors for two special nights of terror.
+    </p>
+
+    <p class="event-description">
+      Event details, admission options, and ticket information
+      will be announced soon.
+    </p>
+
+    <div class="tickets-coming-soon">
+      TICKETS ON SALE SOON
+    </div>
+
+    <p class="event-location">
+      Terror On Route 66 &bull; Sullivan, Missouri
+    </p>
+
+    <a
+      href="https://www.facebook.com/TerrorOnRoute66/"
+      class="button"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      FOLLOW US FOR EVENT UPDATES
     </a>
 
   </div>
@@ -1947,6 +1952,107 @@ footer p {
 
 <script>
 
+/* HOMEPAGE NAVIGATION */
+
+function preferredScrollBehavior() {
+
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "instant"
+    : "smooth";
+
+}
+
+function clearSectionAddress() {
+
+  if (window.location.hash) {
+
+    history.replaceState(
+      history.state,
+      "",
+      window.location.pathname + window.location.search
+    );
+
+  }
+
+}
+
+function returnHome(event) {
+
+  event.preventDefault();
+
+  clearSectionAddress();
+
+  window.scrollTo({
+    top: 0,
+    behavior: preferredScrollBehavior()
+  });
+
+}
+
+document.getElementById("homeNavigation")
+  .addEventListener("click", returnHome);
+
+document.querySelector(".logo-link")
+  .addEventListener("click", returnHome);
+
+document.querySelectorAll('a[href="#february-event"]')
+  .forEach(function(link) {
+
+    link.addEventListener("click", function(event) {
+
+      event.preventDefault();
+
+      clearSectionAddress();
+
+      document.getElementById("february-event")
+        .scrollIntoView({
+          behavior: preferredScrollBehavior(),
+          block: "start"
+        });
+
+    });
+
+  });
+
+/* OPEN THE ORIGINAL HOMEPAGE ON NORMAL VISITS AND REFRESHES */
+
+const navigationEntry =
+  performance.getEntriesByType("navigation")[0];
+
+const isRefresh =
+  navigationEntry && navigationEntry.type === "reload";
+
+const shouldOpenHome =
+  !window.location.hash ||
+  window.location.hash === "#home" ||
+  (isRefresh && window.location.hash === "#february-event");
+
+if (shouldOpenHome) {
+
+  if ("scrollRestoration" in history) {
+
+    history.scrollRestoration = "manual";
+
+  }
+
+  clearSectionAddress();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "instant"
+  });
+
+  window.addEventListener("load", function() {
+
+    window.scrollTo({
+      top: 0,
+      behavior: "instant"
+    });
+
+  }, { once: true });
+
+}
+
 /* LIVE COUNTDOWN TARGETS */
 /* Central Daylight Time - Missouri */
 /* Opening night targets midnight until hours are confirmed. */
@@ -1984,6 +2090,7 @@ function updateCountdown(prefix, target, now) {
     }
 
     return;
+
   }
 
   clock.hidden = false;
