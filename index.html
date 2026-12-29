@@ -261,6 +261,84 @@ section p {
   text-align: center;
 }
 
+/* FEBRUARY EVENT */
+
+.february-event {
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    #380000 0%,
+    #140000 45%,
+    #050505 90%
+  );
+  border-bottom: 2px solid #8b0000;
+  text-align: center;
+  padding: 45px 20px;
+  overflow: hidden;
+}
+
+.february-event-inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.event-kicker {
+  color: #ddd;
+  font-size: .95rem;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 15px;
+}
+
+.february-event h1 {
+  font-family: "October Crow", Georgia, serif;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1.2;
+  color: #fff;
+  text-shadow: 0 0 25px rgba(200,0,0,.5);
+  margin: 0 0 20px;
+}
+
+.february-event h2 {
+  color: #e00000;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  margin: 10px 0;
+}
+
+.event-year {
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: bold;
+  letter-spacing: 4px;
+  margin-bottom: 20px;
+}
+
+.event-description {
+  max-width: 750px;
+  margin: 20px auto;
+  color: #ddd;
+  font-size: 1.1rem;
+}
+
+.tickets-coming-soon {
+  display: inline-block;
+  border: 2px solid #b00000;
+  background: rgba(0,0,0,.5);
+  color: #fff;
+  padding: 15px 30px;
+  font-size: 1.15rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 15px auto;
+  text-transform: uppercase;
+}
+
+.event-location {
+  color: #aaa;
+  font-size: .95rem;
+  margin-top: 10px;
+}
+
 /* HOMEPAGE VIDEO */
 
 .video-hero {
@@ -350,84 +428,6 @@ section p {
   width: 100%;
   height: 100%;
   object-fit: contain;
-}
-
-/* FEBRUARY EVENT */
-
-.february-event {
-  background: radial-gradient(
-    ellipse at 50% 25%,
-    #380000 0%,
-    #140000 45%,
-    #050505 90%
-  );
-  border-bottom: 2px solid #8b0000;
-  text-align: center;
-  padding: 45px 20px;
-  overflow: hidden;
-}
-
-.february-event-inner {
-  max-width: 1000px;
-  margin: 0 auto;
-}
-
-.event-kicker {
-  color: #ddd;
-  font-size: .95rem;
-  font-weight: bold;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 15px;
-}
-
-.february-event h1 {
-  font-family: "October Crow", Georgia, serif;
-  font-size: clamp(2.2rem, 6vw, 4rem);
-  line-height: 1.2;
-  color: #fff;
-  text-shadow: 0 0 25px rgba(200,0,0,.5);
-  margin: 0 0 20px;
-}
-
-.february-event h2 {
-  color: #e00000;
-  font-size: clamp(2rem, 6vw, 3.5rem);
-  margin: 10px 0;
-}
-
-.event-year {
-  color: #fff;
-  font-size: 1.25rem;
-  font-weight: bold;
-  letter-spacing: 4px;
-  margin-bottom: 20px;
-}
-
-.event-description {
-  max-width: 750px;
-  margin: 20px auto;
-  color: #ddd;
-  font-size: 1.1rem;
-}
-
-.tickets-coming-soon {
-  display: inline-block;
-  border: 2px solid #b00000;
-  background: rgba(0,0,0,.5);
-  color: #fff;
-  padding: 15px 30px;
-  font-size: 1.15rem;
-  font-weight: bold;
-  letter-spacing: 2px;
-  margin: 15px auto;
-  text-transform: uppercase;
-}
-
-.event-location {
-  color: #aaa;
-  font-size: .95rem;
-  margin-top: 10px;
 }
 
 /* 2027 HALLOWEEN SEASON */
@@ -1010,9 +1010,6 @@ footer p {
 </a>
 
 <!-- CINEMATIC HEADER -->
-<!-- Corrected filename: header-bg 2.png.
-     %20 represents the space in the filename.
-     Existing layout retained; new artwork not live-tested. -->
 
 <header>
 
@@ -1061,7 +1058,58 @@ footer p {
 
 <main>
 
-<!-- HOMEPAGE VIDEO -->
+<!-- FEBRUARY EVENT -->
+<!-- Section moved above the ticket button and video.
+     All existing styling and content retained.
+     Updated order has not been tested on the live website. -->
+
+<section class="february-event" id="february-event">
+
+  <div class="february-event-inner">
+
+    <div class="event-kicker">
+      Terror On Route 66 Welcomes the Haunt Industry
+    </div>
+
+    <h1>WELCOME TO ST. LOUIS, HAUNT INDUSTRY!</h1>
+
+    <h2>OPEN FEBRUARY 26 &amp; 27</h2>
+
+    <div class="event-year">2027</div>
+
+    <p class="event-description">
+      Coming to St. Louis for haunt industry weekend?
+      Make Terror On Route 66 part of your trip!
+      We're opening our doors for two special nights of terror.
+    </p>
+
+    <p class="event-description">
+      Event details, admission options, and ticket information
+      will be announced soon.
+    </p>
+
+    <div class="tickets-coming-soon">
+      TICKETS ON SALE SOON
+    </div>
+
+    <p class="event-location">
+      Terror On Route 66 &bull; Sullivan, Missouri
+    </p>
+
+    <a
+      href="https://www.facebook.com/TerrorOnRoute66/"
+      class="button"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      FOLLOW US FOR EVENT UPDATES
+    </a>
+
+  </div>
+
+</section>
+
+<!-- BUY TICKETS BUTTON AND HOMEPAGE VIDEO -->
 
 <section class="video-hero" id="homepage">
 
@@ -1129,54 +1177,6 @@ footer p {
       aria-label="Terror On Route 66 on TikTok"
     >
       <img src="tticon.png" alt="TikTok">
-    </a>
-
-  </div>
-
-</section>
-
-<!-- FEBRUARY EVENT -->
-
-<section class="february-event" id="february-event">
-
-  <div class="february-event-inner">
-
-    <div class="event-kicker">
-      Terror On Route 66 Welcomes the Haunt Industry
-    </div>
-
-    <h1>WELCOME TO ST. LOUIS, HAUNT INDUSTRY!</h1>
-
-    <h2>OPEN FEBRUARY 26 &amp; 27</h2>
-
-    <div class="event-year">2027</div>
-
-    <p class="event-description">
-      Coming to St. Louis for haunt industry weekend?
-      Make Terror On Route 66 part of your trip!
-      We're opening our doors for two special nights of terror.
-    </p>
-
-    <p class="event-description">
-      Event details, admission options, and ticket information
-      will be announced soon.
-    </p>
-
-    <div class="tickets-coming-soon">
-      TICKETS ON SALE SOON
-    </div>
-
-    <p class="event-location">
-      Terror On Route 66 &bull; Sullivan, Missouri
-    </p>
-
-    <a
-      href="https://www.facebook.com/TerrorOnRoute66/"
-      class="button"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      FOLLOW US FOR EVENT UPDATES
     </a>
 
   </div>
@@ -2014,7 +2014,7 @@ document.querySelectorAll('a[href="#february-event"]')
 
   });
 
-/* OPEN THE ORIGINAL HOMEPAGE ON NORMAL VISITS AND REFRESHES */
+/* OPEN HOMEPAGE AT THE TOP */
 
 const navigationEntry =
   performance.getEntriesByType("navigation")[0];
