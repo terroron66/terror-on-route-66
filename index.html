@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -27,6 +26,7 @@
 
 <script>
 window.GTPX_DEBUG = false;
+
 (function(g,r,o,u,n,d,t) {
   g[n] = g[n] || function() {
     (g[n].q = g[n].q || []).push(arguments);
@@ -41,6 +41,7 @@ window.GTPX_DEBUG = false;
 gtpx('init', {
   gtid: '42c1581c6415415a9ad16bf6a1471cc0'
 });
+
 gtpx('pageview');
 </script>
 
@@ -119,12 +120,15 @@ img {
   display: inline-block;
 }
 
-/* CINEMATIC HEADER ARTWORK */
+/* CINEMATIC HEADER */
+/* Corrected to preserve the complete 1920 x 500 artwork.
+   The image is no longer cropped or zoomed using background-size: cover.
+   Mobile tagline placement is adjusted for readability.
+   Updated alignment has not yet been tested on the live website. */
 
 header {
   position: relative;
   isolation: isolate;
-  overflow: hidden;
   background: #000;
   text-align: center;
   border-bottom: 2px solid #8b0000;
@@ -133,61 +137,54 @@ header {
 .header-branding {
   position: relative;
   isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  min-height: clamp(240px, 31.25vw, 600px);
-  padding: 20px 12px 30px;
-  overflow: hidden;
+  background: #000;
+}
+
+.header-scene {
+  position: relative;
+  width: 100%;
 }
 
 .header-artwork {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  background-image: url("header-bg.png");
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.header-shading {
+.logo-link {
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    transparent 0%,
-    transparent 75%,
-    rgba(0,0,0,.3) 90%,
-    #000 100%
-  );
+  left: 48.5%;
+  top: 43%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25%;
+  height: 65%;
+  text-decoration: none;
 }
 
 .header-logo {
   display: block;
-  width: clamp(300px, 29vw, 520px);
-  max-width: 90%;
-  height: auto;
-  margin: 0 auto;
-  filter: drop-shadow(0 3px 8px #000)
-          drop-shadow(0 0 15px rgba(0,0,0,.8));
-}
-
-.logo-link {
-  display: block;
   width: 100%;
-  text-decoration: none;
+  height: 100%;
+  object-fit: contain;
+  filter:
+    drop-shadow(0 3px 8px #000)
+    drop-shadow(0 0 15px rgba(0,0,0,.8));
 }
 
 .tagline {
-  position: relative;
+  position: absolute;
+  top: 72%;
+  left: 48.5%;
+  transform: translateX(-50%);
+  width: 47%;
   font-family: "October Crow", Georgia, serif;
-  font-size: clamp(1.2rem, 2vw, 1.9rem);
+  font-size: clamp(.85rem, 1.65vw, 1.9rem);
+  line-height: 1.2;
   color: #fff;
-  margin: -12px 0 0;
+  margin: 0;
   text-shadow:
     2px 2px 3px #000,
     0 0 10px #000,
@@ -630,7 +627,7 @@ section p {
   margin-top: 25px;
 }
 
-/* TICKETS */
+/* BUY TICKETS */
 
 .tickets {
   background: #111;
@@ -877,34 +874,23 @@ footer p {
     display: none !important;
   }
 
-  .header-branding {
-    min-height: 240px;
-    padding: 15px 10px 20px;
-  }
-
   .header-artwork {
-    background-size: 100% auto;
-    background-position: center center;
+    width: 100%;
+    height: auto;
   }
 
-  .header-shading {
-    background: linear-gradient(
-      to bottom,
-      #000 0%,
-      transparent 25%,
-      transparent 70%,
-      #000 100%
-    );
-  }
-
-  .header-logo {
-    width: 330px;
-    max-width: 75%;
+  .logo-link {
+    top: 49%;
+    width: 30%;
+    height: 78%;
   }
 
   .tagline {
+    position: static;
+    transform: none;
+    width: auto;
+    padding: 8px 10px 12px;
     font-size: 1.35rem;
-    margin-top: -8px;
   }
 
   nav {
@@ -968,16 +954,6 @@ footer p {
 
 @media (max-width: 430px) {
 
-  .header-branding {
-    min-height: 200px;
-    padding: 10px 8px 15px;
-  }
-
-  .header-logo {
-    width: 290px;
-    max-width: 72%;
-  }
-
   .tagline {
     font-size: 1.15rem;
   }
@@ -1037,15 +1013,27 @@ footer p {
 
   <div class="header-branding">
 
-    <div class="header-artwork" aria-hidden="true"></div>
-    <div class="header-shading" aria-hidden="true"></div>
+    <div class="header-scene">
 
-    <a href="#home" class="logo-link">
       <img
-        src="logo.png"
-        alt="Terror On Route 66 Haunted House"
-        class="header-logo">
-    </a>
+        class="header-artwork"
+        src="header-bg.png"
+        alt=""
+        width="1920"
+        height="500"
+      >
+
+      <a href="#home" class="logo-link">
+
+        <img
+          src="logo.png"
+          alt="Terror On Route 66 Haunted House"
+          class="header-logo"
+        >
+
+      </a>
+
+    </div>
 
     <div class="tagline">
       Missouri's Most <span>EXTREME</span> Haunted Attraction!
@@ -1068,7 +1056,7 @@ footer p {
 
 <main>
 
-<!-- FEBRUARY EVENT ANNOUNCEMENT -->
+<!-- FEBRUARY EVENT -->
 
 <section class="february-event" id="february-event">
 
@@ -1107,7 +1095,8 @@ footer p {
       href="https://www.facebook.com/TerrorOnRoute66/"
       class="button"
       target="_blank"
-      rel="noopener noreferrer">
+      rel="noopener noreferrer"
+    >
       FOLLOW US FOR EVENT UPDATES
     </a>
 
@@ -1119,13 +1108,17 @@ footer p {
 
 <section class="video-hero" id="homepage">
 
-  <a href="#tickets" class="hero-ticket-link"
-     aria-label="Ticket Information">
+  <a
+    href="#tickets"
+    class="hero-ticket-link"
+    aria-label="Ticket Information"
+  >
 
     <img
       src="buyTicketNow.png"
       alt="Buy Tickets Now"
-      class="hero-ticket-image">
+      class="hero-ticket-image"
+    >
 
   </a>
 
@@ -1136,7 +1129,8 @@ footer p {
       src="https://www.youtube.com/embed/jrQEBbV6PdE?autoplay=1&mute=1&loop=1&playlist=jrQEBbV6PdE&controls=0&rel=0&playsinline=1&enablejsapi=1"
       title="Terror On Route 66"
       allow="autoplay; encrypted-media; picture-in-picture"
-      allowfullscreen>
+      allowfullscreen
+    >
     </iframe>
 
     <button
@@ -1144,7 +1138,8 @@ footer p {
       class="sound-button"
       type="button"
       onclick="toggleSound()"
-      aria-label="Turn video sound on">
+      aria-label="Turn video sound on"
+    >
       🔇
     </button>
 
@@ -1156,7 +1151,8 @@ footer p {
       href="https://www.facebook.com/TerrorOnRoute66/"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Terror On Route 66 on Facebook">
+      aria-label="Terror On Route 66 on Facebook"
+    >
       <img src="fbicon.png" alt="Facebook">
     </a>
 
@@ -1164,7 +1160,8 @@ footer p {
       href="https://www.instagram.com/scare_stl"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Terror On Route 66 on Instagram">
+      aria-label="Terror On Route 66 on Instagram"
+    >
       <img src="instaicon.png" alt="Instagram">
     </a>
 
@@ -1172,7 +1169,8 @@ footer p {
       href="https://www.tiktok.com/@scare_stl"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Terror On Route 66 on TikTok">
+      aria-label="Terror On Route 66 on TikTok"
+    >
       <img src="tticon.png" alt="TikTok">
     </a>
 
@@ -1188,9 +1186,13 @@ footer p {
 
     <div class="season-year">2027</div>
 
-    <h2 class="season-title">HALLOWEEN SEASON</h2>
+    <h2 class="season-title">
+      HALLOWEEN SEASON
+    </h2>
 
-    <h3 class="season-subtitle">THE TERROR RETURNS.</h3>
+    <h3 class="season-subtitle">
+      THE TERROR RETURNS.
+    </h3>
 
     <p class="season-description">
       A new season. New nightmares. More reasons to scream.
@@ -1218,7 +1220,8 @@ footer p {
           class="countdown-clock"
           id="opening-clock"
           role="timer"
-          aria-label="Countdown to opening night">
+          aria-label="Countdown to opening night"
+        >
 
           <div class="countdown-unit">
             <span class="countdown-number" id="opening-days">--</span>
@@ -1245,7 +1248,8 @@ footer p {
         <div
           class="countdown-finished"
           id="opening-finished"
-          hidden>
+          hidden
+        >
           THE WAIT IS OVER.<br>
           THE TERROR HAS RETURNED.
         </div>
@@ -1254,8 +1258,8 @@ footer p {
           class="countdown-drips"
           viewBox="0 0 400 25"
           preserveAspectRatio="none"
-          aria-hidden="true">
-
+          aria-hidden="true"
+        >
           <path
             fill="currentColor"
             d="M0 0 H400 V3
@@ -1265,9 +1269,9 @@ footer p {
             H190 V8 Q185 20 180 8 V3
             H130 V13 Q125 25 120 13 V3
             H65 V9 Q60 20 55 9 V3
-            H0 Z">
+            H0 Z"
+          >
           </path>
-
         </svg>
 
         <div class="countdown-tagline">
@@ -1296,7 +1300,8 @@ footer p {
           class="countdown-clock"
           id="halloween-clock"
           role="timer"
-          aria-label="Countdown to Halloween">
+          aria-label="Countdown to Halloween"
+        >
 
           <div class="countdown-unit">
             <span class="countdown-number" id="halloween-days">--</span>
@@ -1323,7 +1328,8 @@ footer p {
         <div
           class="countdown-finished"
           id="halloween-finished"
-          hidden>
+          hidden
+        >
           HAPPY HALLOWEEN!
         </div>
 
@@ -1331,8 +1337,8 @@ footer p {
           class="countdown-drips"
           viewBox="0 0 400 25"
           preserveAspectRatio="none"
-          aria-hidden="true">
-
+          aria-hidden="true"
+        >
           <path
             fill="currentColor"
             d="M0 0 H400 V3
@@ -1342,9 +1348,9 @@ footer p {
             H190 V8 Q185 20 180 8 V3
             H130 V13 Q125 25 120 13 V3
             H65 V9 Q60 20 55 9 V3
-            H0 Z">
+            H0 Z"
+          >
           </path>
-
         </svg>
 
         <div class="countdown-tagline">
@@ -1372,7 +1378,8 @@ footer p {
         href="https://www.facebook.com/TerrorOnRoute66/"
         class="button"
         target="_blank"
-        rel="noopener noreferrer">
+        rel="noopener noreferrer"
+      >
         FOLLOW US FOR UPDATES
       </a>
 
@@ -1404,7 +1411,9 @@ footer p {
       February event ticket information will be announced soon.
     </p>
 
-    <h3>Welcome to Terror On Route 66 Haunted House!</h3>
+    <h3>
+      Welcome to Terror On Route 66 Haunted House!
+    </h3>
 
     <p>
       Choose your level of terror. From traditional haunted
@@ -1427,24 +1436,32 @@ footer p {
   <div class="admission-list">
 
     <div class="admission-option">
+
       <h3>GENERAL ADMISSION</h3>
+
       <p>
         General Admission is your traditional haunted house
         walk-through with jump scares and skits.
         No touch involved.
       </p>
+
     </div>
 
     <div class="admission-option">
+
       <h3>FAST PASS</h3>
+
       <p>
         Skip the General Admission line and enjoy a shorter
         wait time.
       </p>
+
     </div>
 
     <div class="admission-option">
+
       <h3>INTERACTIVE TOUCH PASS</h3>
+
       <p>
         <strong>Ages 10+.</strong>
         All minors under the age of 18
@@ -1456,10 +1473,13 @@ footer p {
         arms and neck.
         <strong>No inappropriate or harmful touching.</strong>
       </p>
+
     </div>
 
     <div class="admission-option">
+
       <h3>RATED R PASS</h3>
+
       <p>
         <strong>18+ ONLY.</strong>
         WARNING: DARK HUMOR, ADULT LANGUAGE AND INTENSE CONTACT.
@@ -1474,10 +1494,13 @@ footer p {
         Rated R Pass participants cannot enter the attraction
         in a group with guests who do not have Rated R Passes.
       </p>
+
     </div>
 
     <div class="admission-option">
+
       <h3>TERROR PASS</h3>
+
       <p>
         Includes:
         <strong>
@@ -1486,10 +1509,13 @@ footer p {
         </strong>
         Applicable age restrictions apply.
       </p>
+
     </div>
 
     <div class="admission-option">
+
       <h3>VIP TERROR PASS</h3>
+
       <p>
         Includes:
         <strong>
@@ -1498,6 +1524,7 @@ footer p {
         </strong>
         Applicable age restrictions apply.
       </p>
+
     </div>
 
   </div>
@@ -1543,12 +1570,14 @@ footer p {
     <a
       href="https://terroronroute66.simpletix.com/"
       target="_blank"
-      rel="noopener noreferrer">
+      rel="noopener noreferrer"
+    >
 
       <img
         src="buyTicketNow.png"
         alt="Buy Tickets Now"
-        style="width:300px;max-width:80%;height:auto;">
+        style="width:300px;max-width:80%;height:auto;"
+      >
 
     </a>
 
@@ -1649,13 +1678,15 @@ footer p {
     <img
       src="rules2026.png"
       alt="Terror On Route 66 Rules and Warnings"
-      class="rules-image">
+      class="rules-image"
+    >
 
     <a
       href="waiver2026.pdf"
       class="waiver-link"
       target="_blank"
-      rel="noopener noreferrer">
+      rel="noopener noreferrer"
+    >
       VIEW PARTICIPANT WAIVER
     </a>
 
@@ -1699,9 +1730,11 @@ footer p {
     </div>
 
     <div class="center">
+
       <a href="#february-event" class="button">
         EVENT INFORMATION
       </a>
+
     </div>
 
   </div>
@@ -1750,7 +1783,8 @@ footer p {
       title="Map to Terror On Route 66"
       src="https://www.google.com/maps?q=1143+North+Service+Road+West+Sullivan+MO+63080&output=embed"
       loading="lazy"
-      allowfullscreen>
+      allowfullscreen
+    >
     </iframe>
 
   </div>
@@ -1761,7 +1795,8 @@ footer p {
       href="https://www.google.com/maps/dir/?api=1&destination=1143+North+Service+Road+West,+Sullivan,+MO+63080"
       class="button"
       target="_blank"
-      rel="noopener noreferrer">
+      rel="noopener noreferrer"
+    >
       GET DIRECTIONS
     </a>
 
@@ -1805,7 +1840,8 @@ footer p {
       href="https://forms.gle/6EXhDoS24TRTfp8Z7"
       class="button"
       target="_blank"
-      rel="noopener noreferrer">
+      rel="noopener noreferrer"
+    >
       APPLY NOW
     </a>
 
@@ -1822,7 +1858,8 @@ footer p {
   <img
     src="logo.png"
     alt="Terror On Route 66"
-    class="contact-logo">
+    class="contact-logo"
+  >
 
   <p>
     Have questions about tickets, upcoming events,
@@ -1832,6 +1869,7 @@ footer p {
 
   <p>
     <strong>PHONE:</strong><br>
+
     <a href="tel:+15736177424">
       (573) 617-7424
     </a>
@@ -1839,6 +1877,7 @@ footer p {
 
   <p>
     <strong>EMAIL:</strong><br>
+
     <a href="mailto:terror.on.66@gmail.com">
       terror.on.66@gmail.com
     </a>
@@ -1850,7 +1889,8 @@ footer p {
       href="https://www.facebook.com/TerrorOnRoute66/"
       class="button"
       target="_blank"
-      rel="noopener noreferrer">
+      rel="noopener noreferrer"
+    >
       FOLLOW US ON FACEBOOK
     </a>
 
@@ -1861,21 +1901,24 @@ footer p {
     <a
       href="https://www.facebook.com/TerrorOnRoute66/"
       target="_blank"
-      rel="noopener noreferrer">
+      rel="noopener noreferrer"
+    >
       <img src="fbicon.png" alt="Facebook">
     </a>
 
     <a
       href="https://www.instagram.com/scare_stl"
       target="_blank"
-      rel="noopener noreferrer">
+      rel="noopener noreferrer"
+    >
       <img src="instaicon.png" alt="Instagram">
     </a>
 
     <a
       href="https://www.tiktok.com/@scare_stl"
       target="_blank"
-      rel="noopener noreferrer">
+      rel="noopener noreferrer"
+    >
       <img src="tticon.png" alt="TikTok">
     </a>
 
@@ -1925,21 +1968,26 @@ function updateCountdown(prefix, target, now) {
   const remaining = target - now;
 
   const clock = document.getElementById(prefix + "-clock");
+
   const finished = document.getElementById(prefix + "-finished");
 
   if (remaining <= 0) {
 
     clock.hidden = true;
+
     finished.hidden = false;
 
     if (prefix === "halloween" && now >= halloweenEnd) {
+
       finished.textContent = "HALLOWEEN NEVER ENDS.";
+
     }
 
     return;
   }
 
   clock.hidden = false;
+
   finished.hidden = true;
 
   const totalSeconds = Math.ceil(remaining / 1000);
@@ -1967,6 +2015,7 @@ function updateCountdown(prefix, target, now) {
 
   document.getElementById(prefix + "-seconds").textContent =
     String(seconds).padStart(2, "0");
+
 }
 
 function updateAllCountdowns() {
@@ -1974,7 +2023,9 @@ function updateAllCountdowns() {
   const now = Date.now();
 
   updateCountdown("opening", openingTarget, now);
+
   updateCountdown("halloween", halloweenTarget, now);
+
 }
 
 updateAllCountdowns();
@@ -1984,7 +2035,9 @@ setInterval(updateAllCountdowns, 1000);
 document.addEventListener("visibilitychange", function() {
 
   if (!document.hidden) {
+
     updateAllCountdowns();
+
   }
 
 });
@@ -1996,6 +2049,7 @@ let videoSoundOn = false;
 function toggleSound() {
 
   const iframe = document.getElementById("terrorVideo");
+
   const button = document.getElementById("soundButton");
 
   if (!iframe || !iframe.contentWindow) return;
@@ -2003,23 +2057,29 @@ function toggleSound() {
   const command = videoSoundOn ? "mute" : "unMute";
 
   iframe.contentWindow.postMessage(
+
     JSON.stringify({
       event: "command",
       func: command,
       args: []
     }),
+
     "https://www.youtube.com"
+
   );
 
   if (!videoSoundOn) {
 
     iframe.contentWindow.postMessage(
+
       JSON.stringify({
         event: "command",
         func: "playVideo",
         args: []
       }),
+
       "https://www.youtube.com"
+
     );
 
   }
@@ -2034,6 +2094,7 @@ function toggleSound() {
       ? "Turn video sound off"
       : "Turn video sound on"
   );
+
 }
 
 /* AUTOMATIC COPYRIGHT YEAR */
@@ -2042,15 +2103,6 @@ document.getElementById("copyrightYear").textContent =
   new Date().getFullYear();
 
 </script>
-
-<!--
-HEADER UPDATE:
-Uses header-bg.png.
-Existing logo and navigation retained.
-Responsive desktop and mobile artwork positioning.
-Full website background remains unchanged.
-Header alignment has not yet been tested on the live website.
--->
 
 </body>
 </html>
